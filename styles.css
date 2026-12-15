@@ -767,6 +767,7 @@ svg { fill: none; stroke: currentColor; stroke-width: 1.9; stroke-linecap: round
 
 .card.tile .card-media img {
   width: 100%;
+  height: auto;
   aspect-ratio: 1 / 1;
   object-fit: cover;
   transition: transform 0.45s ease;
@@ -921,7 +922,7 @@ svg { fill: none; stroke: currentColor; stroke-width: 1.9; stroke-linecap: round
   box-shadow: var(--shadow-sm);
 }
 
-.p-media img { width: 100%; aspect-ratio: 1 / 1; object-fit: cover; display: block; }
+.p-media img { width: 100%; height: auto; aspect-ratio: 1 / 1; object-fit: cover; display: block; }
 
 .p-info {
   margin-top: 16px;
