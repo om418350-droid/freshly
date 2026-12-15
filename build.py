@@ -1,0 +1,301 @@
+# -*- coding: utf-8 -*-
+"""Builds index.html for the Freshly fruit shop from the product data below."""
+import html
+
+WA = "201145252692"
+WA_DISPLAY = "0114 525 2692"
+
+CATS = {
+    "citrus": "حمضيات",
+    "tropical": "فواكه استوائية",
+    "mixed": "فواكه متنوعة",
+}
+
+# label, price (EGP)
+W200 = ("200 جرام", None)
+W500 = ("500 جرام", None)
+
+PRODUCTS = [
+    dict(
+        slug="harnkash",
+        name="حرنكش ذهبي طازج",
+        blurb="حبات حرنكش طازجة بلونها الذهبي المميز، بتجمع بين الحلاوة واللزعة المنعشة اللي بتخليها أمتع سناك شتوي خفيف ومليان فيتامينات.",
+        img="img/harnkash.jpg",
+        cat="mixed",
+        keywords="حرنكش harankash harankash goldenberry golden berry physalis",
+        prices=(96, 240),
+    ),
+    dict(
+        slug="kiwi",
+        name="كيوي طازج",
+        blurb="شرائح كيوي منتقاة بعناية، طعم منعش يجمع بين الحلاوة واللزعة الخفيفة، مليان فيتامينات وطاقة.",
+        img="img/kiwi.jpg",
+        cat="tropical",
+        keywords="كيوي kiwi kewy",
+        prices=(112, 280),
+    ),
+    dict(
+        slug="apple",
+        name="تفاح مقرمش",
+        blurb="شرائح تفاح طازجة ومقرمشة بطعم مسكّر وموزون، خيار خفيف ومنعش في أي وقت من اليوم.",
+        img="img/apple.jpg",
+        cat="mixed",
+        keywords="تفاح apple tofa7 toffah",
+        prices=(96, 240),
+    ),
+    dict(
+        slug="guava",
+        name="جوافة طازجة",
+        blurb="قطع جوافة بلدي طازجة بطعمها الأصلي وريحتها القوية، متقطعة وجاهزة للاستمتاع بيها.",
+        img="img/guava.jpg",
+        cat="mixed",
+        keywords="جوافة guava gawafa gawava",
+        prices=(35, 87.5),
+    ),
+    dict(
+        slug="mandarin",
+        name="يوسفي طازج مقشر",
+        blurb="فصوص يوسفي مسكّرة وريحتها منعشة، متقشرة وجاهزة للأكل كسناك شتوي خفيف.",
+        img="img/citrus.jpg",
+        cat="citrus",
+        keywords="يوسفي mandarin mandarine tangerine clementine youssef",
+        prices=(35, 87.5),
+    ),
+    dict(
+        slug="orange",
+        name="برتقال بلدي / سكري مقشر",
+        blurb="فصوص برتقال طازجة ومقشرة وجاهزة للأكل، طعم منعش ومليان فيتامين C.",
+        img="img/citrus.jpg",
+        cat="citrus",
+        keywords="برتقال orange borto2an bortoaan burtuqal",
+        prices=(35, 87.5),
+    ),
+    dict(
+        slug="avocado",
+        name="أفوكادو كريمي طازج",
+        blurb="قوام كريمي ناعم وطعم غني ومغذي، مثالي لمحبي الأكل الصحي والسموذي، أو كإضافة مميزة لطبقك.",
+        img="img/avocado.jpg",
+        cat="tropical",
+        keywords="افوكادو أفوكادو avocado avokado",
+        prices=(210, 525),
+    ),
+    dict(
+        slug="melon",
+        name="كنتالوپ طازج",
+        blurb="مكعبات كنتالوپ باردة ومنعشة بطعم مسكّر وخفيف، بترطب وتروي في كل قطمة.",
+        img="img/melon.jpg",
+        cat="mixed",
+        keywords="كنتالوب كنتالوپ cantaloupe cantaloup melon kantalop",
+        prices=(35, 87.5),
+    ),
+    dict(
+        slug="mango",
+        name="مانجو فاخرة",
+        blurb="مكعبات مانجو طبيعية طعمها غني وريحتها تفتح النفس، متقطعة وجاهزة للأكل فوراً بدون مجهود.",
+        img="img/mango.jpg",
+        cat="tropical",
+        keywords="مانجو مانجا mango manga",
+        prices=(98, 245),
+    ),
+]
+
+
+def fmt_price(value):
+    if float(value).is_integer():
+        return str(int(value))
+    return ("%.2f" % value).rstrip("0").rstrip(".")
+
+
+def card(p):
+    p200, p500 = p["prices"]
+    name = html.escape(p["name"])
+    blurb = html.escape(p["blurb"])
+    return f"""      <article class="card" data-name="{name}" data-cat="{p['cat']}" data-slug="{p['slug']}" data-keywords="{html.escape(p['keywords'])}">
+        <div class="card-media">
+          <img src="{p['img']}" alt="{name}" loading="lazy" width="1100" height="825">
+        </div>
+        <div class="card-body">
+          <h3 class="card-name">{name}</h3>
+          <p class="card-blurb">{blurb}</p>
+          <div class="chips" role="group" aria-label="اختار الوزن">
+            <button type="button" class="chip is-on" data-weight="200 جرام" data-price="{fmt_price(p200)}" aria-pressed="true">200 جرام</button>
+            <button type="button" class="chip" data-weight="500 جرام" data-price="{fmt_price(p500)}" aria-pressed="false">500 جرام</button>
+          </div>
+          <div class="card-foot">
+            <p class="price"><b data-price-out>{fmt_price(p200)}</b><span class="price-cur">ج.م</span></p>
+            <a class="btn-wa" href="https://wa.me/{WA}" target="_blank" rel="noopener">اطلب على واتساب</a>
+          </div>
+        </div>
+      </article>"""
+
+
+TEMPLATE = """<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>فريشلي | فواكه مقطعة طازة وجاهزة للأكل</title>
+<meta name="description" content="فريشلي: فواكه طازة مقطعة وجاهزة للأكل. تختار الوزن، تطلب على واتساب، وتدفع كاش عند الاستلام.">
+<meta name="theme-color" content="#22361b">
+<meta property="og:type" content="website">
+<meta property="og:title" content="فريشلي | بساطة طبيعية">
+<meta property="og:description" content="فواكه مقطعة طازة وجاهزة للأكل. الطلب على واتساب والدفع كاش عند الاستلام.">
+<meta property="og:image" content="img/mango.jpg">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%2322361b'/%3E%3Ctext x='32' y='45' font-family='Georgia,serif' font-size='38' font-weight='bold' fill='%23c9a24a' text-anchor='middle'%3EF%3C/text%3E%3C/svg%3E">
+<link rel="stylesheet" href="fonts/fonts.css">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+<div class="topbar">الطلب على واتساب &middot; الدفع كاش عند الاستلام &middot; <a href="tel:+{WA}"><span dir="ltr">{WA_DISPLAY}</span></a></div>
+
+<header class="site-head" id="top">
+  <div class="head-inner">
+    <button type="button" class="icon-btn" id="menu-open" aria-label="افتح القايمة" aria-controls="drawer" aria-expanded="false">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6h18M3 12h18M3 18h18"/></svg>
+    </button>
+    <a class="brand" href="#top" aria-label="فريشلي، الصفحة الرئيسية">
+      <span class="brand-name">Freshly</span>
+      <span class="brand-tag">بساطة طبيعية !!</span>
+    </a>
+    <button type="button" class="icon-btn" id="search-jump" aria-label="ابحث عن فاكهة">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.6-3.6"/></svg>
+    </button>
+  </div>
+  <nav class="head-nav" aria-label="أقسام الموقع">
+    <a href="#products" data-cat-link="all">كل الفواكه</a>
+    <a href="#products" data-cat-link="citrus">حمضيات</a>
+    <a href="#products" data-cat-link="tropical">فواكه استوائية</a>
+    <a href="#products" data-cat-link="mixed">فواكه متنوعة</a>
+    <a href="#why">ليه فريشلي</a>
+    <a href="https://wa.me/{WA}" target="_blank" rel="noopener">كلّمنا</a>
+  </nav>
+</header>
+
+<div class="scrim" id="scrim" hidden></div>
+<aside class="drawer" id="drawer" aria-label="قايمة الموقع" aria-hidden="true">
+  <div class="drawer-head">
+    <span class="brand-name brand-name-sm">Freshly</span>
+    <button type="button" class="icon-btn icon-btn-dark" id="menu-close" aria-label="اقفل القايمة">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5l14 14M19 5L5 19"/></svg>
+    </button>
+  </div>
+  <nav class="drawer-nav">
+    <a href="#top" data-close>الرئيسية</a>
+    <a href="#products" data-cat-link="all" data-close>كل الفواكه</a>
+    <a href="#products" data-cat-link="citrus" data-close>حمضيات</a>
+    <a href="#products" data-cat-link="tropical" data-close>فواكه استوائية</a>
+    <a href="#products" data-cat-link="mixed" data-close>فواكه متنوعة</a>
+    <a href="#why" data-close>ليه فريشلي</a>
+    <a href="#how" data-close>إزاي تطلب</a>
+  </nav>
+  <a class="drawer-wa" href="https://wa.me/{WA}" target="_blank" rel="noopener">اطلب على واتساب &middot; <span dir="ltr">{WA_DISPLAY}</span></a>
+  <p class="drawer-note">الدفع كاش عند الاستلام.</p>
+</aside>
+
+<main>
+  <section class="hero">
+    <div class="hero-text">
+      <p class="eyebrow">فريشلي &middot; بساطة طبيعية !!</p>
+      <h1>فواكه طازة، مقطّعة، وجاهزة للأكل</h1>
+      <p class="hero-sub">تختار الفاكهة والوزن، وتبعتلنا الرسالة على واتساب. بنغلّفها لك في علبة جاهزة، وتدفع كاش عند الاستلام.</p>
+      <div class="hero-cta">
+        <a class="btn btn-primary" href="https://wa.me/{WA}" target="_blank" rel="noopener">اطلب على واتساب</a>
+        <a class="btn btn-ghost" href="#products">شوف الفواكه</a>
+      </div>
+      <p class="hero-note"><span id="hero-count">9</span> أصناف متاحة دلوقتي</p>
+    </div>
+    <div class="hero-media">
+      <img src="img/mango.jpg" alt="علبة مانجو مقطعة من فريشلي" width="1100" height="825">
+    </div>
+  </section>
+
+  <section class="find" id="find">
+    <div class="find-inner">
+      <label class="search" for="search">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.6-3.6"/></svg>
+        <input id="search" type="search" placeholder="دوّر على فاكهة: مانجا، جوافة، كيوي…" autocomplete="off">
+      </label>
+      <div class="filter-chips" role="group" aria-label="فلتر الأقسام">
+        <button type="button" class="fchip is-on" data-cat="all" aria-pressed="true">الكل</button>
+        <button type="button" class="fchip" data-cat="citrus" aria-pressed="false">حمضيات</button>
+        <button type="button" class="fchip" data-cat="tropical" aria-pressed="false">فواكه استوائية</button>
+        <button type="button" class="fchip" data-cat="mixed" aria-pressed="false">فواكه متنوعة</button>
+      </div>
+    </div>
+  </section>
+
+  <section class="products" id="products">
+    <div class="section-head">
+      <h2>الفواكه</h2>
+      <p class="count" id="count">9 أصناف</p>
+    </div>
+    <div class="grid" id="grid">
+{cards}
+    </div>
+    <div class="empty" id="empty" hidden>
+      <p>مفيش فاكهة بالاسم ده دلوقتي.</p>
+      <p class="empty-sub">ابعتلنا على واتساب وقولنا عايز إيه، ولو موجودة نجهزهالك.</p>
+      <a class="btn btn-primary" href="https://wa.me/{WA}" target="_blank" rel="noopener">كلّمنا على واتساب</a>
+    </div>
+  </section>
+
+  <section class="why" id="why">
+    <h2>ليه فريشلي؟</h2>
+    <div class="why-grid">
+      <div class="why-item">
+        <span class="why-num">1</span>
+        <h3>طازة ومقطّعة</h3>
+        <p>فواكه بتتقطّع طازة ومتغلّفة في علبة جاهزة للأكل على طول.</p>
+      </div>
+      <div class="why-item">
+        <span class="why-num">2</span>
+        <h3>الوزن والسعر واضح</h3>
+        <p>كل صنف ليه وزنين: 200 جرام و500 جرام، والسعر بيتغير قدامك أول ما تختار.</p>
+      </div>
+      <div class="why-item">
+        <span class="why-num">3</span>
+        <h3>من غير حساب ولا دفع أونلاين</h3>
+        <p>تطلب على واتساب في دقيقة، وتدفع كاش لما تستلم.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="how" id="how">
+    <h2>إزاي تطلب</h2>
+    <ol class="steps">
+      <li><span class="step-n">1</span><div><h3>اختار الفاكهة والوزن</h3><p>200 جرام ولا 500 جرام، والسعر بيظهر على طول.</p></div></li>
+      <li><span class="step-n">2</span><div><h3>دوس «اطلب على واتساب»</h3><p>الرسالة بتتكتب لوحدها وفيها اسم الفاكهة والوزن والسعر.</p></div></li>
+      <li><span class="step-n">3</span><div><h3>أكد الطلب معانا</h3><p>نرد عليك على واتساب ونأكد الطلب والتفاصيل.</p></div></li>
+    </ol>
+  </section>
+</main>
+
+<footer class="site-foot">
+  <p class="foot-brand">Freshly</p>
+  <p class="foot-tag">بساطة طبيعية !!</p>
+  <p class="foot-line"><a href="https://wa.me/{WA}" target="_blank" rel="noopener">واتساب <span dir="ltr">{WA_DISPLAY}</span></a> &middot; <a href="tel:+{WA}">اتصل بينا</a></p>
+  <p class="foot-line foot-small">الطلب على واتساب فقط &middot; الدفع كاش عند الاستلام</p>
+  <p class="foot-line foot-small">&copy; 2026 فريشلي</p>
+</footer>
+
+<a class="wa-float" href="https://wa.me/{WA}" target="_blank" rel="noopener" aria-label="اطلب على واتساب">
+  <svg viewBox="0 0 32 32" aria-hidden="true"><path d="M16.04 4C9.9 4 4.92 8.98 4.92 15.12c0 1.96.51 3.87 1.49 5.56L4.8 28l7.49-1.97a11.1 11.1 0 0 0 3.75.65h.01c6.14 0 11.12-4.98 11.12-11.12C27.17 8.98 22.18 4 16.04 4Zm0 20.3h-.01a9.2 9.2 0 0 1-3.36-.63l-.24-.09-3.99 1.05 1.07-3.89-.16-.25a9.17 9.17 0 0 1-1.4-4.87c0-5.07 4.12-9.19 9.2-9.19a9.19 9.19 0 0 1 0 18.38Zm5.05-6.88c-.28-.14-1.64-.81-1.9-.9-.25-.09-.44-.14-.62.14-.18.28-.71.9-.87 1.08-.16.18-.32.2-.6.07-.28-.14-1.17-.43-2.23-1.38-.82-.73-1.38-1.64-1.54-1.92-.16-.28-.02-.43.12-.57.13-.13.28-.32.42-.49.14-.16.18-.28.28-.46.09-.18.05-.35-.02-.49-.07-.14-.62-1.5-.85-2.05-.22-.54-.45-.47-.62-.47h-.53c-.18 0-.48.07-.73.35-.25.28-.96.94-.96 2.29 0 1.35.98 2.65 1.12 2.83.14.18 1.93 2.95 4.68 4.13.65.28 1.16.45 1.56.58.66.21 1.25.18 1.72.11.53-.08 1.64-.67 1.87-1.32.23-.65.23-1.2.16-1.32-.07-.11-.25-.18-.53-.32Z"/></svg>
+</a>
+
+<script src="app.js"></script>
+</body>
+</html>
+"""
+
+
+def main():
+    cards = "\n".join(card(p) for p in PRODUCTS)
+    out = TEMPLATE.replace("{cards}", cards).replace("{WA_DISPLAY}", WA_DISPLAY).replace("{WA}", WA)
+    with open("index.html", "w", encoding="utf-8") as f:
+        f.write(out)
+    print("wrote index.html", len(out), "bytes;", len(PRODUCTS), "products")
+
+
+if __name__ == "__main__":
+    main()
