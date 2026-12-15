@@ -31,7 +31,7 @@
   cards.forEach(function (card) {
     card._name = normalize(card.getAttribute("data-name"));
     card._keywords = normalize(card.getAttribute("data-keywords"));
-    card._blurb = normalize(card.querySelector(".card-blurb").textContent);
+    card._blurb = normalize(card.getAttribute("data-blurb"));
   });
 
   function matches(card, q) {
@@ -96,29 +96,77 @@
     return "https://wa.me/" + WA_NUMBER + "?text=" + encodeURIComponent(msg);
   }
 
-  cards.forEach(function (card) {
-    var chips = Array.prototype.slice.call(card.querySelectorAll(".chip"));
-    var priceOut = card.querySelector("[data-price-out]");
-    var waBtn = card.querySelector(".btn-wa");
+  /* product detail sheet */
+  var modal = document.getElementById("modal");
+  var mImg = document.getElementById("modal-img");
+  var mName = document.getElementById("modal-name");
+  var mBlurb = document.getElementById("modal-blurb");
+  var mPrice = document.getElementById("modal-price");
+  var mWa = document.getElementById("modal-wa");
+  var mChips = Array.prototype.slice.call(modal.querySelectorAll(".wchip"));
+  var current = null;
 
-    function apply(chip) {
-      chips.forEach(function (c) {
-        var on = c === chip;
-        c.classList.toggle("is-on", on);
-        c.setAttribute("aria-pressed", on ? "true" : "false");
-      });
-      var price = chip.getAttribute("data-price");
-      priceOut.textContent = price;
-      waBtn.href = orderLink(card, chip.getAttribute("data-weight"), price);
-    }
+  function priceOf(card, i) {
+    return card.getAttribute(i === 0 ? "data-p200" : "data-p500");
+  }
 
-    chips.forEach(function (chip) {
-      chip.addEventListener("click", function () {
-        apply(chip);
-      });
+  function applyChip(chip) {
+    mChips.forEach(function (c) {
+      var on = c === chip;
+      c.classList.toggle("is-on", on);
+      c.setAttribute("aria-pressed", on ? "true" : "false");
     });
+    var price = priceOf(current, mChips.indexOf(chip));
+    mPrice.textContent = price;
+    mWa.href = orderLink(current, chip.getAttribute("data-weight"), price);
+  }
 
-    apply(chips[0]);
+  function openModal(card) {
+    current = card;
+    var name = card.getAttribute("data-name");
+    mImg.src = card.getAttribute("data-img");
+    mImg.alt = name;
+    mName.textContent = name;
+    mBlurb.textContent = card.getAttribute("data-blurb");
+    mChips.forEach(function (chip, i) {
+      chip.querySelector("[data-price-label]").textContent = "\u00b7 " + priceOf(card, i) + " \u062c.\u0645";
+    });
+    applyChip(mChips[0]);
+    modal.hidden = false;
+    document.body.style.overflow = "hidden";
+    document.getElementById("modal-close").focus();
+  }
+
+  function closeModal() {
+    modal.hidden = true;
+    document.body.style.overflow = "";
+    current = null;
+  }
+
+  mChips.forEach(function (chip) {
+    chip.addEventListener("click", function () {
+      if (current) applyChip(chip);
+    });
+  });
+
+  document.getElementById("modal-close").addEventListener("click", closeModal);
+  modal.addEventListener("click", function (e) {
+    if (e.target === modal) closeModal();
+  });
+  document.addEventListener("keydown", function (e) {
+    if (e.key === "Escape" && !modal.hidden) closeModal();
+  });
+
+  cards.forEach(function (card) {
+    card.addEventListener("click", function () {
+      openModal(card);
+    });
+    card.addEventListener("keydown", function (e) {
+      if (e.key === "Enter" || e.key === " ") {
+        e.preventDefault();
+        openModal(card);
+      }
+    });
   });
 
   /* drawer */

@@ -109,23 +109,12 @@ def fmt_price(value):
 def card(p):
     p200, p500 = p["prices"]
     name = html.escape(p["name"])
-    blurb = html.escape(p["blurb"])
-    return f"""      <article class="card" data-name="{name}" data-cat="{p['cat']}" data-slug="{p['slug']}" data-keywords="{html.escape(p['keywords'])}">
+    blurb = html.escape(p["blurb"], quote=True)
+    return f"""      <article class="card tile" data-name="{name}" data-cat="{p['cat']}" data-slug="{p['slug']}" data-keywords="{html.escape(p['keywords'], quote=True)}" data-blurb="{blurb}" data-img="{p['img']}" data-p200="{fmt_price(p200)}" data-p500="{fmt_price(p500)}" role="button" tabindex="0" aria-label="{name}">
         <div class="card-media">
           <img src="{p['img']}" alt="{name}" loading="lazy" width="1100" height="825">
         </div>
-        <div class="card-body">
-          <h3 class="card-name">{name}</h3>
-          <p class="card-blurb">{blurb}</p>
-          <div class="chips" role="group" aria-label="اختار الوزن">
-            <button type="button" class="chip is-on" data-weight="200 جرام" data-price="{fmt_price(p200)}" aria-pressed="true">200 جرام</button>
-            <button type="button" class="chip" data-weight="500 جرام" data-price="{fmt_price(p500)}" aria-pressed="false">500 جرام</button>
-          </div>
-          <div class="card-foot">
-            <p class="price"><b data-price-out>{fmt_price(p200)}</b><span class="price-cur">ج.م</span></p>
-            <a class="btn-wa" href="https://wa.me/{WA}" target="_blank" rel="noopener">اطلب على واتساب</a>
-          </div>
-        </div>
+        <h3 class="tile-name">{name}</h3>
       </article>"""
 
 
@@ -147,35 +136,39 @@ TEMPLATE = """<!doctype html>
 </head>
 <body>
 
-<div class="topbar">الطلب على واتساب &middot; الدفع كاش عند الاستلام &middot; <a href="tel:+{WA}"><span dir="ltr">{WA_DISPLAY}</span></a></div>
+<div class="topbar"><span class="dot" aria-hidden="true"></span><span>الدفع كاش عند الاستلام</span><span class="sep" aria-hidden="true">|</span><span>توصيل مجاني فوق ١,٠٠٠ ج.م</span></div>
 
 <header class="site-head" id="top">
   <div class="head-inner">
-    <button type="button" class="icon-btn" id="menu-open" aria-label="افتح القايمة" aria-controls="drawer" aria-expanded="false">
+    <button type="button" class="icon-btn burger" id="menu-open" aria-label="افتح القايمة" aria-controls="drawer" aria-expanded="false">
       <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6h18M3 12h18M3 18h18"/></svg>
     </button>
-    <a class="brand" href="#top" aria-label="فريشلي، الصفحة الرئيسية">
-      <span class="brand-name">Freshly</span>
-      <span class="brand-tag">بساطة طبيعية !!</span>
+    <a class="brand" href="#top" aria-label="Freshly، الصفحة الرئيسية">
+      <span class="brand-script">Freshly</span>
     </a>
-    <button type="button" class="icon-btn" id="search-jump" aria-label="ابحث عن فاكهة">
-      <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.6-3.6"/></svg>
-    </button>
+    <nav class="head-nav" aria-label="أقسام الموقع">
+      <a href="#top" class="is-on">الرئيسية</a>
+      <a href="#products" data-cat-link="all">الفواكه</a>
+      <a href="#products" data-cat-link="citrus">حمضيات</a>
+      <a href="#products" data-cat-link="tropical">فواكه استوائية</a>
+      <a href="#products" data-cat-link="mixed">فواكه متنوعة</a>
+      <a href="#why">ليه فريشلي</a>
+    </nav>
+    <div class="head-icons">
+      <button type="button" class="icon-btn" id="search-jump" aria-label="ابحث عن فاكهة">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.6-3.6"/></svg>
+      </button>
+      <a class="icon-btn" href="https://wa.me/201145252692" target="_blank" rel="noopener" aria-label="اطلب على واتساب">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3a9 9 0 0 0-7.7 13.6L3 21l4.5-1.2A9 9 0 1 0 12 3Z"/><path d="M8.6 8.9c.3-.7.6-.7.9-.7h.5c.2 0 .4 0 .6.5l.7 1.6c.1.2 0 .4-.1.6l-.5.6c-.1.2-.2.3 0 .6.4.6 1.6 1.8 2.6 2.2.2.1.4.1.6-.1l.6-.7c.2-.2.4-.2.6-.1l1.6.8c.3.1.4.2.4.4 0 .5-.3 1.3-.8 1.6-.5.3-1.1.4-1.9.2-1.6-.4-3.2-1.5-4.4-2.8-1-1.1-1.7-2.4-1.8-3.3-.1-.8.1-1.4.4-1.9Z"/></svg>
+      </a>
+    </div>
   </div>
-  <nav class="head-nav" aria-label="أقسام الموقع">
-    <a href="#products" data-cat-link="all">كل الفواكه</a>
-    <a href="#products" data-cat-link="citrus">حمضيات</a>
-    <a href="#products" data-cat-link="tropical">فواكه استوائية</a>
-    <a href="#products" data-cat-link="mixed">فواكه متنوعة</a>
-    <a href="#why">ليه فريشلي</a>
-    <a href="https://wa.me/{WA}" target="_blank" rel="noopener">كلّمنا</a>
-  </nav>
 </header>
 
 <div class="scrim" id="scrim" hidden></div>
 <aside class="drawer" id="drawer" aria-label="قايمة الموقع" aria-hidden="true">
   <div class="drawer-head">
-    <span class="brand-name brand-name-sm">Freshly</span>
+    <span class="brand-script brand-script-sm">Freshly</span>
     <button type="button" class="icon-btn icon-btn-dark" id="menu-close" aria-label="اقفل القايمة">
       <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5l14 14M19 5L5 19"/></svg>
     </button>
@@ -189,7 +182,7 @@ TEMPLATE = """<!doctype html>
     <a href="#why" data-close>ليه فريشلي</a>
     <a href="#how" data-close>إزاي تطلب</a>
   </nav>
-  <a class="drawer-wa" href="https://wa.me/{WA}" target="_blank" rel="noopener">اطلب على واتساب &middot; <span dir="ltr">{WA_DISPLAY}</span></a>
+  <a class="drawer-wa" href="https://wa.me/201145252692" target="_blank" rel="noopener">اطلب على واتساب &middot; <span dir="ltr">0114 525 2692</span></a>
   <p class="drawer-note">الدفع كاش عند الاستلام.</p>
 </aside>
 
@@ -200,7 +193,7 @@ TEMPLATE = """<!doctype html>
       <h1>فواكه طازة، مقطّعة، وجاهزة للأكل</h1>
       <p class="hero-sub">تختار الفاكهة والوزن، وتبعتلنا الرسالة على واتساب. بنغلّفها لك في علبة جاهزة، وتدفع كاش عند الاستلام.</p>
       <div class="hero-cta">
-        <a class="btn btn-primary" href="https://wa.me/{WA}" target="_blank" rel="noopener">اطلب على واتساب</a>
+        <a class="btn btn-primary" href="https://wa.me/201145252692" target="_blank" rel="noopener">اطلب على واتساب</a>
         <a class="btn btn-ghost" href="#products">شوف الفواكه</a>
       </div>
       <p class="hero-note"><span id="hero-count">9</span> أصناف متاحة دلوقتي</p>
@@ -236,7 +229,7 @@ TEMPLATE = """<!doctype html>
     <div class="empty" id="empty" hidden>
       <p>مفيش فاكهة بالاسم ده دلوقتي.</p>
       <p class="empty-sub">ابعتلنا على واتساب وقولنا عايز إيه، ولو موجودة نجهزهالك.</p>
-      <a class="btn btn-primary" href="https://wa.me/{WA}" target="_blank" rel="noopener">كلّمنا على واتساب</a>
+      <a class="btn btn-primary" href="https://wa.me/201145252692" target="_blank" rel="noopener">كلّمنا على واتساب</a>
     </div>
   </section>
 
@@ -272,16 +265,39 @@ TEMPLATE = """<!doctype html>
 </main>
 
 <footer class="site-foot">
-  <p class="foot-brand">Freshly</p>
+  <p class="foot-brand brand-script">Freshly</p>
   <p class="foot-tag">بساطة طبيعية !!</p>
-  <p class="foot-line"><a href="https://wa.me/{WA}" target="_blank" rel="noopener">واتساب <span dir="ltr">{WA_DISPLAY}</span></a> &middot; <a href="tel:+{WA}">اتصل بينا</a></p>
+  <p class="foot-line"><a href="https://wa.me/201145252692" target="_blank" rel="noopener">واتساب <span dir="ltr">0114 525 2692</span></a> &middot; <a href="tel:+201145252692">اتصل بينا</a></p>
   <p class="foot-line foot-small">الطلب على واتساب فقط &middot; الدفع كاش عند الاستلام</p>
   <p class="foot-line foot-small">&copy; 2026 فريشلي</p>
 </footer>
 
-<a class="wa-float" href="https://wa.me/{WA}" target="_blank" rel="noopener" aria-label="اطلب على واتساب">
+<a class="wa-float" href="https://wa.me/201145252692" target="_blank" rel="noopener" aria-label="اطلب على واتساب">
   <svg viewBox="0 0 32 32" aria-hidden="true"><path d="M16.04 4C9.9 4 4.92 8.98 4.92 15.12c0 1.96.51 3.87 1.49 5.56L4.8 28l7.49-1.97a11.1 11.1 0 0 0 3.75.65h.01c6.14 0 11.12-4.98 11.12-11.12C27.17 8.98 22.18 4 16.04 4Zm0 20.3h-.01a9.2 9.2 0 0 1-3.36-.63l-.24-.09-3.99 1.05 1.07-3.89-.16-.25a9.17 9.17 0 0 1-1.4-4.87c0-5.07 4.12-9.19 9.2-9.19a9.19 9.19 0 0 1 0 18.38Zm5.05-6.88c-.28-.14-1.64-.81-1.9-.9-.25-.09-.44-.14-.62.14-.18.28-.71.9-.87 1.08-.16.18-.32.2-.6.07-.28-.14-1.17-.43-2.23-1.38-.82-.73-1.38-1.64-1.54-1.92-.16-.28-.02-.43.12-.57.13-.13.28-.32.42-.49.14-.16.18-.28.28-.46.09-.18.05-.35-.02-.49-.07-.14-.62-1.5-.85-2.05-.22-.54-.45-.47-.62-.47h-.53c-.18 0-.48.07-.73.35-.25.28-.96.94-.96 2.29 0 1.35.98 2.65 1.12 2.83.14.18 1.93 2.95 4.68 4.13.65.28 1.16.45 1.56.58.66.21 1.25.18 1.72.11.53-.08 1.64-.67 1.87-1.32.23-.65.23-1.2.16-1.32-.07-.11-.25-.18-.53-.32Z"/></svg>
 </a>
+
+
+<div class="modal" id="modal" hidden>
+  <div class="modal-card" role="dialog" aria-modal="true" aria-labelledby="modal-name">
+    <div class="modal-media">
+      <img id="modal-img" src="img/mango.jpg" alt="">
+      <button type="button" class="modal-close" id="modal-close" aria-label="اقفل">&#215;</button>
+    </div>
+    <div class="modal-body">
+      <h3 id="modal-name"></h3>
+      <p class="modal-blurb" id="modal-blurb"></p>
+      <p class="modal-label">اختار الوزن</p>
+      <div class="modal-weights" id="modal-weights" role="group" aria-label="اختار الوزن">
+        <button type="button" class="wchip is-on" data-weight="200 جرام" aria-pressed="true"><span>200 جرام</span><span class="wchip-price" data-price-label></span></button>
+        <button type="button" class="wchip" data-weight="500 جرام" aria-pressed="false"><span>500 جرام</span><span class="wchip-price" data-price-label></span></button>
+      </div>
+      <div class="modal-foot">
+        <p class="modal-price"><b id="modal-price">0</b><span>ج.م</span></p>
+        <a class="btn btn-primary modal-cta" id="modal-wa" href="https://wa.me/{WA}" target="_blank" rel="noopener">اطلب على واتساب</a>
+      </div>
+    </div>
+  </div>
+</div>
 
 <script src="app.js"></script>
 </body>
