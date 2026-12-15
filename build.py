@@ -1,6 +1,8 @@
 # -*- coding: utf-8 -*-
 """Builds index.html for the Freshly fruit shop from the product data below."""
 import html
+import os
+import re
 
 WA = "201145252692"
 WA_DISPLAY = "0114 525 2692"
@@ -110,12 +112,12 @@ def card(p):
     p200, p500 = p["prices"]
     name = html.escape(p["name"])
     blurb = html.escape(p["blurb"], quote=True)
-    return f"""      <article class="card tile" data-name="{name}" data-cat="{p['cat']}" data-slug="{p['slug']}" data-keywords="{html.escape(p['keywords'], quote=True)}" data-blurb="{blurb}" data-img="{p['img']}" data-p200="{fmt_price(p200)}" data-p500="{fmt_price(p500)}" role="button" tabindex="0" aria-label="{name}">
+    return f"""      <a class="card tile" href="p/{p['slug']}.html" data-name="{name}" data-cat="{p['cat']}" data-slug="{p['slug']}" data-keywords="{html.escape(p['keywords'], quote=True)}" data-blurb="{blurb}" aria-label="{name}">
         <div class="card-media">
           <img src="{p['img']}" alt="{name}" loading="lazy" width="1100" height="825">
         </div>
         <h3 class="tile-name">{name}</h3>
-      </article>"""
+      </a>"""
 
 
 TEMPLATE = """<!doctype html>
@@ -132,7 +134,7 @@ TEMPLATE = """<!doctype html>
 <meta property="og:image" content="img/mango.jpg">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%2322361b'/%3E%3Ctext x='32' y='45' font-family='Georgia,serif' font-size='38' font-weight='bold' fill='%23c9a24a' text-anchor='middle'%3EF%3C/text%3E%3C/svg%3E">
 <link rel="stylesheet" href="fonts/fonts.css">
-<link rel="stylesheet" href="styles.css?v=3">
+<link rel="stylesheet" href="styles.css?v=4">
 </head>
 <body>
 
@@ -277,32 +279,95 @@ TEMPLATE = """<!doctype html>
 </a>
 
 
-<div class="modal" id="modal" hidden>
-  <div class="modal-card" role="dialog" aria-modal="true" aria-labelledby="modal-name">
-    <div class="modal-media">
-      <img id="modal-img" src="img/mango.jpg" alt="">
-      <button type="button" class="modal-close" id="modal-close" aria-label="اقفل">&#215;</button>
-    </div>
-    <div class="modal-body">
-      <h3 id="modal-name"></h3>
-      <p class="modal-blurb" id="modal-blurb"></p>
-      <p class="modal-label">اختار الوزن</p>
-      <div class="modal-weights" id="modal-weights" role="group" aria-label="اختار الوزن">
-        <button type="button" class="wchip is-on" data-weight="200 جرام" aria-pressed="true"><span>200 جرام</span><span class="wchip-price" data-price-label></span></button>
-        <button type="button" class="wchip" data-weight="500 جرام" aria-pressed="false"><span>500 جرام</span><span class="wchip-price" data-price-label></span></button>
-      </div>
-      <div class="modal-foot">
-        <p class="modal-price"><b id="modal-price">0</b><span>ج.م</span></p>
-        <a class="btn btn-primary modal-cta" id="modal-wa" href="https://wa.me/{WA}" target="_blank" rel="noopener">اطلب على واتساب</a>
-      </div>
-    </div>
-  </div>
-</div>
-
-<script src="app.js?v=3"></script>
+<script src="app.js?v=4"></script>
 </body>
 </html>
 """
+
+
+
+PRODUCT_MAIN = """<main>
+  <nav class="crumbs" aria-label="مسار التصفح">
+    <a href="../index.html">الرئيسية</a><span class="sep2" aria-hidden="true">/</span><a href="../index.html#products">الفواكه</a><span class="sep2" aria-hidden="true">/</span><span aria-current="page">{name}</span>
+  </nav>
+
+  <section class="product" id="product" data-name="{name}">
+    <div class="p-media">
+      <img src="../{img}" alt="{name}" width="1100" height="825">
+    </div>
+    <div class="p-info">
+      <p class="p-eyebrow"><span class="dot2" aria-hidden="true"></span>فريشلي سلكت &middot; مقطّعة وجاهزة للأكل</p>
+      <h1 class="p-name">{name}</h1>
+      <p class="p-blurb">{blurb}</p>
+      <p class="p-price"><b id="p-price">{p200}</b><span> ج.م</span></p>
+      <p class="p-note">السعر بيتغيّر أول ما تختار الوزن.</p>
+      <p class="p-label">الوزن</p>
+      <div class="p-weights" role="group" aria-label="اختار الوزن">
+        <button type="button" class="wchip is-on" data-weight="200 جرام" data-price="{p200}" aria-pressed="true">200 جرام<span class="wchip-price">&middot; {p200} ج.م</span></button>
+        <button type="button" class="wchip" data-weight="500 جرام" data-price="{p500}" aria-pressed="false">500 جرام<span class="wchip-price">&middot; {p500} ج.م</span></button>
+      </div>
+      <a class="p-cta" id="p-cta" href="https://wa.me/{wa}" target="_blank" rel="noopener">اطلب على واتساب</a>
+
+      <div class="delivery">
+        <h3>توصيل مجاني فوق ١,٠٠٠ ج.م</h3>
+        <p>الدفع كاش عند الاستلام &middot; الطلب على واتساب &middot; التوصيل بيتأكد معاك في الشات</p>
+      </div>
+
+      <div class="trust">
+        <div>&#10003; مقطّعة طازة ومتغلّفة في علبة جاهزة</div>
+        <div>&#10003; توصيل مجاني فوق ١,٠٠٠ ج.م</div>
+        <div>&#10003; الدفع كاش عند الاستلام</div>
+      </div>
+    </div>
+  </section>
+
+  <section class="related">
+    <h2>أصناف تانية</h2>
+    <div class="grid">
+{related}
+    </div>
+  </section>
+</main>"""
+
+
+def product_page(p, base):
+    p200, p500 = p["prices"]
+    name = html.escape(p["name"])
+    blurb = html.escape(p["blurb"])
+    related = []
+    for other in PRODUCTS:
+        if other["slug"] == p["slug"]:
+            continue
+        related.append(
+            '      <a class="card tile" href="{slug}.html">\n'
+            '        <div class="card-media"><img src="../{img}" alt="{name}" loading="lazy" width="1100" height="825"></div>\n'
+            '        <h3 class="tile-name">{name}</h3>\n'
+            '      </a>'.format(slug=other["slug"], img=other["img"], name=html.escape(other["name"]))
+        )
+    related = "\n".join(related[:4])
+
+    main_html = PRODUCT_MAIN.format(
+        name=name, blurb=blurb, img=p["img"], p200=fmt_price(p200), p500=fmt_price(p500),
+        wa=WA, related=related,
+    )
+
+    page = re.sub(r"<main>.*?</main>", lambda m: main_html, base, flags=re.S)
+    page = page.replace("<title>فريشلي | فواكه مقطعة طازة وجاهزة للأكل</title>",
+                        "<title>{0} | فريشلي</title>".format(name))
+    page = page.replace('<meta name="description" content="فريشلي: فواكه طازة مقطعة وجاهزة للأكل. تختار الوزن، تطلب على واتساب، وتدفع كاش عند الاستلام.">',
+                        '<meta name="description" content="{0}">'.format(blurb))
+    page = page.replace('<meta property="og:title" content="فريشلي | بساطة طبيعية">',
+                        '<meta property="og:title" content="{0} | فريشلي">'.format(name))
+    page = page.replace('<meta property="og:image" content="img/mango.jpg">',
+                        '<meta property="og:image" content="../{0}">'.format(p["img"]))
+    for attr in ('href="styles.css', 'href="fonts/', 'src="app.js', 'href="index.html', 'src="img/', 'href="img/'):
+        page = page.replace(attr, attr.replace('"', '"../', 1))
+    page = page.replace('href="#', 'href="../index.html#')
+    mi = page.find('<div class="modal" id="modal"')
+    si = page.find('<script src="../app.js')
+    if mi > -1 and si > mi:
+        page = page[:mi] + page[si:]
+    return page
 
 
 def main():
@@ -310,7 +375,12 @@ def main():
     out = TEMPLATE.replace("{cards}", cards).replace("{WA_DISPLAY}", WA_DISPLAY).replace("{WA}", WA)
     with open("index.html", "w", encoding="utf-8") as f:
         f.write(out)
-    print("wrote index.html", len(out), "bytes;", len(PRODUCTS), "products")
+    os.makedirs("p", exist_ok=True)
+    for p in PRODUCTS:
+        page = product_page(p, out)
+        with open(os.path.join("p", p["slug"] + ".html"), "w", encoding="utf-8") as f:
+            f.write(page)
+    print("wrote index.html", len(out), "bytes;", len(PRODUCTS), "products +", len(PRODUCTS), "product pages")
 
 
 if __name__ == "__main__":
