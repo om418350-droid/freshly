@@ -103,6 +103,36 @@ PRODUCTS = [
         prices=(98, 245),
     ),
     dict(
+        slug="golden-sun-box",
+        name="بوكس الشمس الذهبية (كنتلوب + مانجو - 800 جرام)",
+        blurb="تناغم صيفي لا يُقاوم يجمع بين مكعبات الكنتلوب المسكر وقطع المانجو الفاخرة في بوكس واحد غني ومنعش.",
+        img="img/golden-sun-box.jpg",
+        cat="mixed",
+        keywords="بوكس كنتلوب مانجو شمس ذهبية فواكه fruit box mango cantaloupe gift",
+        fixed=("800 جرام", 239),
+        square=True,
+    ),
+    dict(
+        slug="ruby-gold-box",
+        name="بوكس الياقوت الذهبي (فراوله+ رمان - 800 جرام)",
+        blurb="مزيج متوازن بين حلاوة الفراوله وحبات الرمان الأحمر المفرط المنعشة، خفيف ومليء بالفيتامينات.",
+        img="img/ruby-gold-box.jpg",
+        cat="mixed",
+        keywords="بوكس فراولة رمان ياقوت ذهبي فواكه fruit box strawberry pomegranate gift",
+        fixed=("800 جرام", 219),
+        square=True,
+    ),
+    dict(
+        slug="farha-box",
+        name="بوكس الفرحة (كيوي + برتقال - 800 جرام)",
+        blurb="تشكيلة مبهجة تجمع بين مكعبات وفصوص البرتقال الطازجة، مثالية للضيافة أو سناك خفيف طوال اليوم.",
+        img="img/farha-box.jpg",
+        cat="mixed",
+        keywords="بوكس فرحة كيوي برتقال فواكه fruit box kiwi orange gift",
+        fixed=("800 جرام", 215),
+        square=True,
+    ),
+    dict(
         slug="juice-lemon-mint",
         name="عصير ليمون بالنعناع",
         blurb="مزيج الانتعاش المثالي من الليمون الطازج مع أوراق النعناع الأخضر الفريش، يروي عطشك ويعدل مزاجك.",
@@ -295,7 +325,7 @@ def fmt_price(value):
 
 def img_dims(p):
     """Bottles and the gift boxes are square shots; fruit tubs are 4:3."""
-    if p.get("price") or p.get("square"):
+    if p.get("price") or p.get("square") or p.get("fixed"):
         return 'width="1100" height="1100"'
     return 'width="1100" height="825"'
 
@@ -304,6 +334,8 @@ def card_weights(p):
     """The weight options printed on a card, and the price of the smallest one."""
     if p.get("price"):
         return ["زجاجة"], p["price"]
+    if p.get("fixed"):
+        return [p["fixed"][0]], p["fixed"][1]
     if p.get("weights"):
         return [label for label, _ in p["weights"]], p["weights"][0][1]
     return ["200 جرام", "500 جرام"], p["prices"][0]
@@ -347,7 +379,10 @@ def card(p):
     name = html.escape(p["name"])
     blurb = html.escape(p["blurb"], quote=True)
     href = "p/{0}.html".format(p["slug"])
-    if p.get("price"):
+    if p.get("fixed"):
+        actions = ('<a class="tile-cta" href="https://wa.me/' + WA + '?text='
+                   + quote(fixed_order_text(p), safe="") + '">اطلب على واتساب</a>')
+    elif p.get("price"):
         actions = '<a class="tile-cta" href="' + href + '">اختار الكمية</a>'
     else:
         actions = '<a class="tile-cta" href="' + href + '">اختار الوزن</a>'
@@ -568,6 +603,13 @@ def order_text(p, price):
             "الدفع كاش عند الاستلام.")
 
 
+def fixed_order_text(p):
+    label, val = p["fixed"]
+    return ("أهلاً فريشلي \U0001F44B\n"
+            "عايز أطلب: " + p["name"] + " — " + label + " — " + fmt_price(val) + " ج.م\n"
+            "الدفع كاش عند الاستلام.")
+
+
 def product_page(p, base):
     name = html.escape(p["name"])
     blurb = html.escape(p["blurb"])
@@ -584,6 +626,20 @@ def product_page(p, base):
         )
         cta = "https://wa.me/{0}?text={1}".format(WA, quote(order_text(p, p200), safe=""))
         trust1 = "فريش في زجاجة"
+    elif p.get("fixed"):
+        label, val = p["fixed"]
+        p200 = p500 = val
+        crumb_cat = CATS.get(p["cat"], "الفواكه")
+        eyebrow = "فريشلي سلكت &middot; بوكس جاهز"
+        options_block = (
+            '<p class="p-note">البوكس بحجم واحد بس، والسعر ثابت.</p>\n'
+            '      <p class="p-label">الحجم</p>\n'
+            '      <div class="p-weights" role="group" aria-label="الحجم">\n'
+            '        <span class="wchip is-on" data-weight="' + html.escape(label) + '" data-price="' + fmt_price(val) + '">' + html.escape(label) + '<span class="wchip-price">&middot; ' + fmt_price(val) + ' ج.م</span></span>\n'
+            '      </div>'
+        )
+        cta = "https://wa.me/{0}?text={1}".format(WA, quote(fixed_order_text(p), safe=""))
+        trust1 = "بوكس " + label
     elif weights:
         p200 = weights[0][1]
         p500 = weights[-1][1]
