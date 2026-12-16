@@ -129,7 +129,7 @@ TEMPLATE = """<!doctype html>
 <meta name="description" content="فريشلي: فواكه طازة مقطعة وجاهزة للأكل. تختار الوزن، تطلب على واتساب، وتدفع كاش عند الاستلام.">
 <meta name="theme-color" content="#22361b">
 <meta property="og:type" content="website">
-<meta property="og:title" content="فريشلي | بساطة طبيعية">
+<meta property="og:title" content="فريشلي | ببساطة طبيعي">
 <meta property="og:description" content="فواكه مقطعة طازة وجاهزة للأكل. الطلب على واتساب والدفع كاش عند الاستلام.">
 <meta property="og:image" content="img/mango.jpg">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%2322361b'/%3E%3Ctext x='32' y='45' font-family='Georgia,serif' font-size='38' font-weight='bold' fill='%23c9a24a' text-anchor='middle'%3EF%3C/text%3E%3C/svg%3E">
@@ -191,7 +191,7 @@ TEMPLATE = """<!doctype html>
 <main>
   <section class="hero">
     <div class="hero-text">
-      <p class="eyebrow">فريشلي &middot; بساطة طبيعية !!</p>
+      <p class="eyebrow">فريشلي &middot; ببساطة طبيعي !!</p>
       <h1>فواكه طازة، مقطّعة، وجاهزة للأكل</h1>
       <p class="hero-sub">تختار الفاكهة والوزن، وتبعتلنا الرسالة على واتساب. بنغلّفها لك في علبة جاهزة، وتدفع كاش عند الاستلام.</p>
       <div class="hero-cta">
@@ -268,7 +268,7 @@ TEMPLATE = """<!doctype html>
 
 <footer class="site-foot">
   <p class="foot-brand brand-script">Freshly</p>
-  <p class="foot-tag">بساطة طبيعية !!</p>
+  <p class="foot-tag">ببساطة طبيعي !!</p>
   <p class="foot-line"><a href="https://wa.me/201145252692" target="_blank" rel="noopener">واتساب <span dir="ltr">0114 525 2692</span></a> &middot; <a href="tel:+201145252692">اتصل بينا</a></p>
   <p class="foot-line foot-small">الطلب على واتساب فقط &middot; الدفع كاش عند الاستلام</p>
   <p class="foot-line foot-small">&copy; 2026 فريشلي</p>
@@ -356,7 +356,7 @@ def product_page(p, base):
                         "<title>{0} | فريشلي</title>".format(name))
     page = page.replace('<meta name="description" content="فريشلي: فواكه طازة مقطعة وجاهزة للأكل. تختار الوزن، تطلب على واتساب، وتدفع كاش عند الاستلام.">',
                         '<meta name="description" content="{0}">'.format(blurb))
-    page = page.replace('<meta property="og:title" content="فريشلي | بساطة طبيعية">',
+    page = page.replace('<meta property="og:title" content="فريشلي | ببساطة طبيعي">',
                         '<meta property="og:title" content="{0} | فريشلي">'.format(name))
     page = page.replace('<meta property="og:image" content="img/mango.jpg">',
                         '<meta property="og:image" content="../{0}">'.format(p["img"]))
