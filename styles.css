@@ -1106,3 +1106,80 @@ svg { fill: none; stroke: currentColor; stroke-width: 1.9; stroke-linecap: round
 .p-name {
   font-family: "El Messiri", var(--serif);
 }
+
+/* ---------- catalogue cards read as a product grid ---------- */
+/* two cards per row on phones, the way a shop app shows its shelves */
+@media (max-width: 479px) {
+  .grid { grid-template-columns: repeat(2, 1fr); gap: 12px; }
+}
+
+.card.tile {
+  display: flex;
+  flex-direction: column;
+  text-align: start;
+}
+
+.tile-body {
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+  flex: 1;
+  padding: 10px 12px 12px;
+}
+
+.tile-name {
+  margin: 0;
+  padding: 0;
+  font-size: 0.96rem;
+  line-height: 1.4;
+  min-height: 2.7em;
+}
+
+.tile-weights {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 5px;
+  margin: 0;
+}
+
+.tile-weights span {
+  padding: 2px 8px;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  background: var(--cream-2);
+  color: var(--muted);
+  font-size: 0.66rem;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.tile-price {
+  margin: auto 0 0;
+  padding-top: 2px;
+  font-size: 1rem;
+  font-weight: 700;
+  color: var(--ink);
+}
+
+.tile-price b { font-size: 1.16rem; font-weight: 700; }
+
+.tile-cur { font-size: 0.7rem; font-weight: 600; color: var(--muted); }
+
+.tile-cta {
+  display: block;
+  padding: 8px 10px;
+  border-radius: 999px;
+  background: var(--green-2);
+  color: var(--cream);
+  text-align: center;
+  font-size: 0.78rem;
+  font-weight: 700;
+  letter-spacing: 0.01em;
+}
+
+@media (min-width: 760px) {
+  .grid { gap: 16px; }
+  .tile-name { font-size: 1.05rem; }
+  .tile-weights span { font-size: 0.72rem; }
+  .tile-cta { font-size: 0.84rem; padding: 9px 12px; }
+}

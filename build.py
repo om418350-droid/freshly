@@ -280,6 +280,30 @@ def img_dims(p):
     return 'width="1100" height="825"'
 
 
+def card_weights(p):
+    """The weight options printed on a card, and the price of the smallest one."""
+    if p.get("price"):
+        return ["زجاجة"], p["price"]
+    if p.get("weights"):
+        return [label for label, _ in p["weights"]], p["weights"][0][1]
+    return ["200 جرام", "500 جرام"], p["prices"][0]
+
+
+def card_body(p):
+    """Name, weight options, the smallest weight's price, and the card button."""
+    name = html.escape(p["name"])
+    labels, low = card_weights(p)
+    pills = "".join("<span>%s</span>" % html.escape(label) for label in labels)
+    return (
+        '        <div class="tile-body">\n'
+        '          <h3 class="tile-name">' + name + '</h3>\n'
+        '          <p class="tile-weights">' + pills + '</p>\n'
+        '          <p class="tile-price"><b>' + fmt_price(low) + '</b> <span class="tile-cur">ج.م</span></p>\n'
+        '          <span class="tile-cta">اختار الوزن</span>\n'
+        '        </div>'
+    )
+
+
 def card(p):
     name = html.escape(p["name"])
     blurb = html.escape(p["blurb"], quote=True)
@@ -287,7 +311,7 @@ def card(p):
         <div class="card-media">
           <img src="{p['img']}" alt="{name}" loading="lazy" {img_dims(p)}>
         </div>
-        <h3 class="tile-name">{name}</h3>
+{card_body(p)}
       </a>"""
 
 
@@ -305,7 +329,7 @@ TEMPLATE = """<!doctype html>
 <meta property="og:image" content="img/mango.jpg">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%2322361b'/%3E%3Ctext x='32' y='45' font-family='Georgia,serif' font-size='38' font-weight='bold' fill='%23c9a24a' text-anchor='middle'%3EF%3C/text%3E%3C/svg%3E">
 <link rel="stylesheet" href="fonts/fonts.css">
-<link rel="stylesheet" href="styles.css?v=12">
+<link rel="stylesheet" href="styles.css?v=13">
 </head>
 <body>
 
@@ -552,8 +576,8 @@ def product_page(p, base):
         related.append(
             '      <a class="card tile" href="{slug}.html">\n'
             '        <div class="card-media"><img src="../{img}" alt="{name}" loading="lazy" {dims}></div>\n'
-            '        <h3 class="tile-name">{name}</h3>\n'
-            '      </a>'.format(slug=other["slug"], img=other["img"], name=html.escape(other["name"]), dims=img_dims(other))
+            '{body}\n'
+            '      </a>'.format(slug=other["slug"], img=other["img"], name=html.escape(other["name"]), dims=img_dims(other), body=card_body(other))
         )
     related = "\n".join(related[:4])
 
