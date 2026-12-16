@@ -173,6 +173,16 @@ PRODUCTS = [
         square=True,
     ),
     dict(
+        slug="wahat-box",
+        name="بوكس الواحة (رمان + يوسفي - 800 جرام)",
+        blurb="مذاق مصري أصيل ومنعش يجمع بين فصوص اليوسفي المقشرة بعناية وحبات الرمان الأحمر الطازجة.",
+        img="img/wahat-box.jpg",
+        cat="mixed",
+        keywords="بوكس واحة رمان يوسفي فواكه fruit box mandarin pomegranate",
+        fixed=("800 جرام", 199),
+        square=True,
+    ),
+    dict(
         slug="juice-lemon-mint",
         name="عصير ليمون بالنعناع",
         blurb="مزيج الانتعاش المثالي من الليمون الطازج مع أوراق النعناع الأخضر الفريش، يروي عطشك ويعدل مزاجك.",
