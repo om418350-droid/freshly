@@ -191,6 +191,15 @@ PRODUCTS = [
         keywords="عصير كنتالوب كنتالوپ juice cantaloupe melon عصائر مشروب",
         price=95,
     ),
+    dict(
+        slug="juice-sobia",
+        name="عصير سوبيا فريش",
+        blurb="سوبيا طبيعية بقوام كريمي ناعم ومذاق جوز الهند الغني، محضرة طازجة ومثلجة تروي العطش وتعدّل المزاج.",
+        img="img/juice-sobia.jpg",
+        cat="juice",
+        keywords="عصير سوبيا جوز الهند juice sobia coconut عصائر مشروب",
+        price=95,
+    ),
 ]
 
 
@@ -496,7 +505,7 @@ def product_page(p, base):
     return page
 
 
-IMG_V = "9"
+IMG_V = "10"
 
 
 def bump_img(s):
