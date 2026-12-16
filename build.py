@@ -164,6 +164,24 @@ PRODUCTS = [
         keywords="عصير افوكادو أفوكادو عسل juice avocado honey عصائر مشروب",
         price=285,
     ),
+    dict(
+        slug="juice-pomegranate",
+        name="عصير رمان فريش",
+        blurb="حبات الرمان الأحمر الطازجة معصورة بعناية لتمنحك مزيجاً متوازناً بين الحلاوة واللوذعة الخفيفة.",
+        img="img/juice-pomegranate.jpg",
+        cat="juice",
+        keywords="عصير رمان juice pomegranate rumman عصائر مشروب",
+        price=120,
+    ),
+    dict(
+        slug="juice-strawberry-mint",
+        name="عصير فراولة بالنعناع",
+        blurb="فراولة طازجة مع أوراق النعناع الأخضر الفريش، مزيج يجمع بين الطعم الحلو والانتعاش الفوري في كل رشفة.",
+        img="img/juice-strawberry-mint.jpg",
+        cat="juice",
+        keywords="عصير فراولة نعناع juice strawberry mint عصائر مشروب",
+        price=119,
+    ),
 ]
 
 
@@ -469,7 +487,7 @@ def product_page(p, base):
     return page
 
 
-IMG_V = "7"
+IMG_V = "8"
 
 
 def bump_img(s):
