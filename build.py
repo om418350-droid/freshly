@@ -480,7 +480,7 @@ TEMPLATE = """<!doctype html>
 <meta property="og:image" content="img/mango.jpg">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%2322361b'/%3E%3Ctext x='32' y='45' font-family='Georgia,serif' font-size='38' font-weight='bold' fill='%23c9a24a' text-anchor='middle'%3EF%3C/text%3E%3C/svg%3E">
 <link rel="stylesheet" href="fonts/fonts.css">
-<link rel="stylesheet" href="styles.css?v=18">
+<link rel="stylesheet" href="styles.css?v=19">
 </head>
 <body>
 
@@ -659,11 +659,6 @@ PRODUCT_MAIN = """<main>
       <p class="p-price"><b id="p-price">{p200}</b><span> ج.م</span></p>
 {options_block}
       <a class="p-cta" id="p-cta" href="{cta}" target="_blank" rel="noopener">اطلب على واتساب</a>
-
-      <div class="delivery">
-        <h3>توصيل مجاني فوق ١٠٠٠ ج.م</h3>
-        <p>الدفع كاش عند الاستلام &middot; الطلب على واتساب &middot; التوصيل بيتأكد معاك في الشات</p>
-      </div>
 
       <div class="trust">
         <div>&#10003; {trust1}</div>

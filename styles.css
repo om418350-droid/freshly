@@ -983,18 +983,6 @@ svg { fill: none; stroke: currentColor; stroke-width: 1.9; stroke-linecap: round
 
 .p-cta:hover { background: var(--green-2); }
 
-.delivery {
-  margin-top: 16px;
-  border: 1px solid rgba(34, 54, 27, 0.14);
-  border-radius: 18px;
-  padding: 14px 15px;
-  background: var(--cream-2);
-}
-
-.delivery h3 { margin: 0 0 6px; font-size: 0.95rem; }
-
-.delivery p { margin: 0; font-size: 0.82rem; color: var(--muted); line-height: 1.6; }
-
 .trust {
   margin-top: 12px;
   border: 1px solid var(--line);
