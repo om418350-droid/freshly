@@ -3,6 +3,7 @@
 import html
 import os
 import re
+from urllib.parse import quote
 
 WA = "201145252692"
 WA_DISPLAY = "0114 525 2692"
@@ -11,6 +12,7 @@ CATS = {
     "citrus": "حمضيات",
     "tropical": "فواكه استوائية",
     "mixed": "فواكه متنوعة",
+    "juice": "عصائر",
 }
 
 # label, price (EGP)
@@ -99,6 +101,42 @@ PRODUCTS = [
         keywords="مانجو مانجا mango manga",
         prices=(98, 245),
     ),
+    dict(
+        slug="juice-lemon-mint",
+        name="عصير ليمون بالنعناع",
+        blurb="مزيج الانتعاش المثالي من الليمون الطازج مع أوراق النعناع الأخضر الفريش، يروي عطشك ويعدل مزاجك.",
+        img="img/juice-lemon.jpg",
+        cat="juice",
+        keywords="عصير ليمون نعناع juice lemon mint عصائر مشروب",
+        price=85,
+    ),
+    dict(
+        slug="juice-mango",
+        name="عصير مانجو فريش",
+        blurb="مانجو طبيعية 100% بقوام ثقيل وطعم مركز لا يُقاوم لعشاق المانجو الحقيقية.",
+        img="img/juice-mango.jpg",
+        cat="juice",
+        keywords="عصير مانجو juice mango عصائر مشروب",
+        price=99,
+    ),
+    dict(
+        slug="juice-guava-milk",
+        name="عصير جوافة باللبن",
+        blurb="تناغم رائع بين الجوافة الفريش والحليب الطبيعي لقوام كريمي ناعم ومذاق غني ومشبع.",
+        img="img/juice-guava.jpg",
+        cat="juice",
+        keywords="عصير جوافة لبن حليب juice guava milk عصائر مشروب",
+        price=119,
+    ),
+    dict(
+        slug="juice-strawberry-milk",
+        name="عصير فراولة باللبن",
+        blurb="فراولة طازجة ممزوجة بالحليب الطبيعي لتعطيك مذاقاً كريمياً لذيذاً ومغذياً في كل وقت.",
+        img="img/juice-strawberry.jpg",
+        cat="juice",
+        keywords="عصير فراولة لبن حليب juice strawberry milk عصائر مشروب",
+        price=129,
+    ),
 ]
 
 
@@ -108,13 +146,19 @@ def fmt_price(value):
     return ("%.2f" % value).rstrip("0").rstrip(".")
 
 
+def img_dims(p):
+    """Bottles are square shots; fruit tubs are 4:3."""
+    if p.get("price"):
+        return 'width="1100" height="1100"'
+    return 'width="1100" height="825"'
+
+
 def card(p):
-    p200, p500 = p["prices"]
     name = html.escape(p["name"])
     blurb = html.escape(p["blurb"], quote=True)
     return f"""      <a class="card tile" href="p/{p['slug']}.html" data-name="{name}" data-cat="{p['cat']}" data-slug="{p['slug']}" data-keywords="{html.escape(p['keywords'], quote=True)}" data-blurb="{blurb}" aria-label="{name}">
         <div class="card-media">
-          <img src="{p['img']}" alt="{name}" loading="lazy" width="1100" height="825">
+          <img src="{p['img']}" alt="{name}" loading="lazy" {img_dims(p)}>
         </div>
         <h3 class="tile-name">{name}</h3>
       </a>"""
@@ -154,6 +198,7 @@ TEMPLATE = """<!doctype html>
       <a href="#products" data-cat-link="citrus">حمضيات</a>
       <a href="#products" data-cat-link="tropical">فواكه استوائية</a>
       <a href="#products" data-cat-link="mixed">فواكه متنوعة</a>
+      <a href="#products" data-cat-link="juice">عصائر</a>
       <a href="#why">ليه فريشلي</a>
     </nav>
     <div class="head-icons">
@@ -181,6 +226,7 @@ TEMPLATE = """<!doctype html>
     <a href="#products" data-cat-link="citrus" data-close>حمضيات</a>
     <a href="#products" data-cat-link="tropical" data-close>فواكه استوائية</a>
     <a href="#products" data-cat-link="mixed" data-close>فواكه متنوعة</a>
+    <a href="#products" data-cat-link="juice" data-close>عصائر</a>
     <a href="#why" data-close>ليه فريشلي</a>
     <a href="#how" data-close>إزاي تطلب</a>
   </nav>
@@ -198,7 +244,7 @@ TEMPLATE = """<!doctype html>
         <a class="btn btn-primary" href="https://wa.me/201145252692" target="_blank" rel="noopener">اطلب على واتساب</a>
         <a class="btn btn-ghost" href="#products">شوف الفواكه</a>
       </div>
-      <p class="hero-note"><span id="hero-count">9</span> أصناف متاحة دلوقتي</p>
+      <p class="hero-note"><span id="hero-count">{n_products}</span> أصناف متاحة دلوقتي</p>
     </div>
     <div class="hero-media">
       <img src="img/mango.jpg" alt="علبة مانجو مقطعة من فريشلي" width="1100" height="825">
@@ -216,14 +262,15 @@ TEMPLATE = """<!doctype html>
         <button type="button" class="fchip" data-cat="citrus" aria-pressed="false">حمضيات</button>
         <button type="button" class="fchip" data-cat="tropical" aria-pressed="false">فواكه استوائية</button>
         <button type="button" class="fchip" data-cat="mixed" aria-pressed="false">فواكه متنوعة</button>
+        <button type="button" class="fchip" data-cat="juice" aria-pressed="false">عصائر</button>
       </div>
     </div>
   </section>
 
   <section class="products" id="products">
     <div class="section-head">
-      <h2>الفواكه</h2>
-      <p class="count" id="count">9 أصناف</p>
+      <h2>الأصناف</h2>
+      <p class="count" id="count">{n_products} أصناف</p>
     </div>
     <div class="grid" id="grid">
 {cards}
@@ -246,7 +293,7 @@ TEMPLATE = """<!doctype html>
       <div class="why-item">
         <span class="why-num">2</span>
         <h3>الوزن والسعر واضح</h3>
-        <p>كل صنف ليه وزنين: 200 جرام و500 جرام، والسعر بيتغير قدامك أول ما تختار.</p>
+        <p>الفواكه ليها وزنين: 200 جرام و500 جرام، والعصائر بزجاجة بسعر واحد. والسعر بيتغير قدامك أول ما تختار.</p>
       </div>
       <div class="why-item">
         <span class="why-num">3</span>
@@ -259,7 +306,7 @@ TEMPLATE = """<!doctype html>
   <section class="how" id="how">
     <h2>إزاي تطلب</h2>
     <ol class="steps">
-      <li><span class="step-n">1</span><div><h3>اختار الفاكهة والوزن</h3><p>200 جرام ولا 500 جرام، والسعر بيظهر على طول.</p></div></li>
+      <li><span class="step-n">1</span><div><h3>اختار الصنف</h3><p>فاكهة بوزن 200 ولا 500 جرام، أو عصير بزجاجة، والسعر بيظهر على طول.</p></div></li>
       <li><span class="step-n">2</span><div><h3>دوس «اطلب على واتساب»</h3><p>الرسالة بتتكتب لوحدها وفيها اسم الفاكهة والوزن والسعر.</p></div></li>
       <li><span class="step-n">3</span><div><h3>أكد الطلب معانا</h3><p>نرد عليك على واتساب ونأكد الطلب والتفاصيل.</p></div></li>
     </ol>
@@ -288,25 +335,20 @@ TEMPLATE = """<!doctype html>
 
 PRODUCT_MAIN = """<main>
   <nav class="crumbs" aria-label="مسار التصفح">
-    <a href="../index.html">الرئيسية</a><span class="sep2" aria-hidden="true">/</span><a href="../index.html#products">الفواكه</a><span class="sep2" aria-hidden="true">/</span><span aria-current="page">{name}</span>
+    <a href="../index.html">الرئيسية</a><span class="sep2" aria-hidden="true">/</span><a href="../index.html#products">{crumb_cat}</a><span class="sep2" aria-hidden="true">/</span><span aria-current="page">{name}</span>
   </nav>
 
   <section class="product" id="product" data-name="{name}">
     <div class="p-media">
-      <img src="../{img}" alt="{name}" width="1100" height="825">
+      <img src="../{img}" alt="{name}" {dims}>
     </div>
     <div class="p-info">
-      <p class="p-eyebrow"><span class="dot2" aria-hidden="true"></span>فريشلي سلكت &middot; مقطّعة وجاهزة للأكل</p>
+      <p class="p-eyebrow"><span class="dot2" aria-hidden="true"></span>{eyebrow}</p>
       <h1 class="p-name">{name}</h1>
       <p class="p-blurb">{blurb}</p>
       <p class="p-price"><b id="p-price">{p200}</b><span> ج.م</span></p>
-      <p class="p-note">السعر بيتغيّر أول ما تختار الوزن.</p>
-      <p class="p-label">الوزن</p>
-      <div class="p-weights" role="group" aria-label="اختار الوزن">
-        <button type="button" class="wchip is-on" data-weight="200 جرام" data-price="{p200}" aria-pressed="true">200 جرام<span class="wchip-price">&middot; {p200} ج.م</span></button>
-        <button type="button" class="wchip" data-weight="500 جرام" data-price="{p500}" aria-pressed="false">500 جرام<span class="wchip-price">&middot; {p500} ج.م</span></button>
-      </div>
-      <a class="p-cta" id="p-cta" href="https://wa.me/{wa}" target="_blank" rel="noopener">اطلب على واتساب</a>
+{options_block}
+      <a class="p-cta" id="p-cta" href="{cta}" target="_blank" rel="noopener">اطلب على واتساب</a>
 
       <div class="delivery">
         <h3>توصيل مجاني فوق ١٠٠٠ ج.م</h3>
@@ -330,25 +372,52 @@ PRODUCT_MAIN = """<main>
 </main>"""
 
 
+def order_text(p, price):
+    return ("أهلاً فريشلي \U0001F44B\n"
+            "عايز أطلب: " + p["name"] + " — زجاجة — " + price + " ج.م\n"
+            "الدفع كاش عند الاستلام.")
+
+
 def product_page(p, base):
-    p200, p500 = p["prices"]
     name = html.escape(p["name"])
     blurb = html.escape(p["blurb"])
+    single = bool(p.get("price"))
+    if single:
+        p200 = p500 = fmt_price(p["price"])
+        crumb_cat = CATS["juice"]
+        eyebrow = "فريشلي سلكت"
+        options_block = '<p class="p-note">سعر الزجاجة.</p>'
+        cta = "https://wa.me/{0}?text={1}".format(WA, quote(order_text(p, p200), safe=""))
+    else:
+        p200, p500 = p["prices"]
+        p200s, p500s = fmt_price(p200), fmt_price(p500)
+        crumb_cat = "الفواكه"
+        eyebrow = "فريشلي سلكت &middot; مقطّعة وجاهزة للأكل"
+        options_block = (
+            '<p class="p-note">السعر بيتغيّر أول ما تختار الوزن.</p>\n'
+            '      <p class="p-label">الوزن</p>\n'
+            '      <div class="p-weights" role="group" aria-label="اختار الوزن">\n'
+            '        <button type="button" class="wchip is-on" data-weight="200 جرام" data-price="' + p200s + '" aria-pressed="true">200 جرام<span class="wchip-price">&middot; ' + p200s + ' ج.م</span></button>\n'
+            '        <button type="button" class="wchip" data-weight="500 جرام" data-price="' + p500s + '" aria-pressed="false">500 جرام<span class="wchip-price">&middot; ' + p500s + ' ج.م</span></button>\n'
+            '      </div>'
+        )
+        cta = "https://wa.me/" + WA
     related = []
     for other in PRODUCTS:
         if other["slug"] == p["slug"]:
             continue
         related.append(
             '      <a class="card tile" href="{slug}.html">\n'
-            '        <div class="card-media"><img src="../{img}" alt="{name}" loading="lazy" width="1100" height="825"></div>\n'
+            '        <div class="card-media"><img src="../{img}" alt="{name}" loading="lazy" {dims}></div>\n'
             '        <h3 class="tile-name">{name}</h3>\n'
-            '      </a>'.format(slug=other["slug"], img=other["img"], name=html.escape(other["name"]))
+            '      </a>'.format(slug=other["slug"], img=other["img"], name=html.escape(other["name"]), dims=img_dims(other))
         )
     related = "\n".join(related[:4])
 
     main_html = PRODUCT_MAIN.format(
         name=name, blurb=blurb, img=p["img"], p200=fmt_price(p200), p500=fmt_price(p500),
-        wa=WA, related=related,
+        wa=WA, related=related, crumb_cat=crumb_cat, eyebrow=eyebrow,
+        options_block=options_block, cta=cta, dims=img_dims(p),
     )
 
     page = re.sub(r"<main>.*?</main>", lambda m: main_html, base, flags=re.S)
@@ -370,7 +439,7 @@ def product_page(p, base):
     return page
 
 
-IMG_V = "3"
+IMG_V = "4"
 
 
 def bump_img(s):
@@ -380,7 +449,10 @@ def bump_img(s):
 
 def main():
     cards = "\n".join(card(p) for p in PRODUCTS)
-    out = TEMPLATE.replace("{cards}", cards).replace("{WA_DISPLAY}", WA_DISPLAY).replace("{WA}", WA)
+    out = (TEMPLATE.replace("{cards}", cards)
+           .replace("{WA_DISPLAY}", WA_DISPLAY)
+           .replace("{WA}", WA)
+           .replace("{n_products}", str(len(PRODUCTS))))
     out = bump_img(out)
     with open("index.html", "w", encoding="utf-8") as f:
         f.write(out)
