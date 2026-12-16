@@ -146,6 +146,15 @@ PRODUCTS = [
         keywords="عصير كيوي juice kiwi عصائر مشروب",
         price=195,
     ),
+    dict(
+        slug="juice-karkade",
+        name="عصير كركديه فريش",
+        blurb="",
+        img="img/juice-karkade.jpg",
+        cat="juice",
+        keywords="عصير كركديه كركدية juice karkade hibiscus عصائر مشروب",
+        price=85,
+    ),
 ]
 
 
@@ -434,8 +443,9 @@ def product_page(p, base):
     page = re.sub(r"<main>.*?</main>", lambda m: main_html, base, flags=re.S)
     page = page.replace("<title>فريشلي | فواكه مقطعة طازة وجاهزة للأكل</title>",
                         "<title>{0} | فريشلي</title>".format(name))
+    desc = blurb or (name + " من فريشلي")
     page = page.replace('<meta name="description" content="فريشلي: فواكه طازة مقطعة وجاهزة للأكل. تختار الوزن، تطلب على واتساب، وتدفع كاش عند الاستلام.">',
-                        '<meta name="description" content="{0}">'.format(blurb))
+                        '<meta name="description" content="{0}">'.format(desc))
     page = page.replace('<meta property="og:title" content="فريشلي | ببساطة طبيعي">',
                         '<meta property="og:title" content="{0} | فريشلي">'.format(name))
     page = page.replace('<meta property="og:image" content="img/mango.jpg">',
@@ -450,7 +460,7 @@ def product_page(p, base):
     return page
 
 
-IMG_V = "5"
+IMG_V = "6"
 
 
 def bump_img(s):
