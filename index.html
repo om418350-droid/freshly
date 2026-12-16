@@ -12,7 +12,7 @@
 <meta property="og:image" content="img/mango.jpg?v=12">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%2322361b'/%3E%3Ctext x='32' y='45' font-family='Georgia,serif' font-size='38' font-weight='bold' fill='%23c9a24a' text-anchor='middle'%3EF%3C/text%3E%3C/svg%3E">
 <link rel="stylesheet" href="fonts/fonts.css">
-<link rel="stylesheet" href="styles.css?v=14">
+<link rel="stylesheet" href="styles.css?v=15">
 </head>
 <body>
 
@@ -34,6 +34,7 @@
       <a href="#products" data-cat-link="mixed">فواكه متنوعة</a>
       <a href="#products" data-cat-link="juice">عصائر</a>
       <a href="#products" data-cat-link="nuts">مكسرات</a>
+      <a href="#products" data-cat-link="boxes">البوكسات</a>
       <a href="#why">ليه فريشلي</a>
     </nav>
     <div class="head-icons">
@@ -60,6 +61,7 @@
     <a href="#products" data-cat-link="mixed" data-close>فواكه متنوعة</a>
     <a href="#products" data-cat-link="juice" data-close>عصائر</a>
     <a href="#products" data-cat-link="nuts" data-close>مكسرات</a>
+    <a href="#products" data-cat-link="boxes" data-close>البوكسات</a>
     <a href="#why" data-close>ليه فريشلي</a>
     <a href="#how" data-close>إزاي تطلب</a>
   </nav>
@@ -81,7 +83,7 @@
     <div class="find-inner">
       <label class="search" for="search">
         <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.6-3.6"/></svg>
-        <input id="search" type="search" placeholder="دوّر على فاكهة: مانجا، جوافة، كيوي…" autocomplete="off">
+        <input id="search" type="search" placeholder="دوّر على صنف: مانجا، بوكس، كيوي…" autocomplete="off">
       </label>
       <div class="filter-chips" role="group" aria-label="فلتر الأقسام">
         <button type="button" class="fchip is-on" data-cat="all" aria-pressed="true">الكل</button>
@@ -90,6 +92,7 @@
         <button type="button" class="fchip" data-cat="mixed" aria-pressed="false">فواكه متنوعة</button>
         <button type="button" class="fchip" data-cat="juice" aria-pressed="false">عصائر</button>
         <button type="button" class="fchip" data-cat="nuts" aria-pressed="false">مكسرات</button>
+        <button type="button" class="fchip" data-cat="boxes" aria-pressed="false">البوكسات</button>
       </div>
     </div>
   </section>
@@ -100,7 +103,7 @@
       <p class="count" id="count">38 أصناف</p>
     </div>
     <div class="grid" id="grid">
-      <div class="card tile" data-name="حرنكش ذهبي طازج" data-cat="mixed" data-slug="harnkash" data-keywords="حرنكش harankash harankash goldenberry golden berry physalis" data-blurb="حبات حرنكش طازجة بلونها الذهبي المميز، بتجمع بين الحلاوة واللزعة المنعشة اللي بتخليها أمتع سناك شتوي خفيف ومليان فيتامينات.">
+      <div class="card tile" data-name="حرنكش ذهبي طازج" data-cat="mixed" data-cats="mixed" data-slug="harnkash" data-keywords="حرنكش harankash harankash goldenberry golden berry physalis" data-blurb="حبات حرنكش طازجة بلونها الذهبي المميز، بتجمع بين الحلاوة واللزعة المنعشة اللي بتخليها أمتع سناك شتوي خفيف ومليان فيتامينات.">
         <a class="tile-link" href="p/harnkash.html" aria-label="حرنكش ذهبي طازج">
         <div class="card-media">
           <img src="img/harnkash.jpg?v=12" alt="حرنكش ذهبي طازج" loading="lazy" width="1100" height="825">
@@ -115,7 +118,7 @@
         </div>
         </a>
       </div>
-      <div class="card tile" data-name="كيوي طازج" data-cat="tropical" data-slug="kiwi" data-keywords="كيوي kiwi kewy" data-blurb="شرائح كيوي منتقاة بعناية، طعم منعش يجمع بين الحلاوة واللزعة الخفيفة، مليان فيتامينات وطاقة.">
+      <div class="card tile" data-name="كيوي طازج" data-cat="tropical" data-cats="tropical" data-slug="kiwi" data-keywords="كيوي kiwi kewy" data-blurb="شرائح كيوي منتقاة بعناية، طعم منعش يجمع بين الحلاوة واللزعة الخفيفة، مليان فيتامينات وطاقة.">
         <a class="tile-link" href="p/kiwi.html" aria-label="كيوي طازج">
         <div class="card-media">
           <img src="img/kiwi.jpg?v=12" alt="كيوي طازج" loading="lazy" width="1100" height="825">
@@ -130,7 +133,7 @@
         </div>
         </a>
       </div>
-      <div class="card tile" data-name="تفاح مقرمش" data-cat="mixed" data-slug="apple" data-keywords="تفاح apple tofa7 toffah" data-blurb="شرائح تفاح طازجة ومقرمشة بطعم مسكّر وموزون، خيار خفيف ومنعش في أي وقت من اليوم.">
+      <div class="card tile" data-name="تفاح مقرمش" data-cat="mixed" data-cats="mixed" data-slug="apple" data-keywords="تفاح apple tofa7 toffah" data-blurb="شرائح تفاح طازجة ومقرمشة بطعم مسكّر وموزون، خيار خفيف ومنعش في أي وقت من اليوم.">
         <a class="tile-link" href="p/apple.html" aria-label="تفاح مقرمش">
         <div class="card-media">
           <img src="img/apple.jpg?v=12" alt="تفاح مقرمش" loading="lazy" width="1100" height="825">
@@ -145,7 +148,7 @@
         </div>
         </a>
       </div>
-      <div class="card tile" data-name="جوافة طازجة" data-cat="mixed" data-slug="guava" data-keywords="جوافة guava gawafa gawava" data-blurb="قطع جوافة بلدي طازجة بطعمها الأصلي وريحتها القوية، متقطعة وجاهزة للاستمتاع بيها.">
+      <div class="card tile" data-name="جوافة طازجة" data-cat="mixed" data-cats="mixed" data-slug="guava" data-keywords="جوافة guava gawafa gawava" data-blurb="قطع جوافة بلدي طازجة بطعمها الأصلي وريحتها القوية، متقطعة وجاهزة للاستمتاع بيها.">
         <a class="tile-link" href="p/guava.html" aria-label="جوافة طازجة">
         <div class="card-media">
           <img src="img/guava.jpg?v=12" alt="جوافة طازجة" loading="lazy" width="1100" height="825">
@@ -160,7 +163,7 @@
         </div>
         </a>
       </div>
-      <div class="card tile" data-name="يوسفي طازج مقشر" data-cat="citrus" data-slug="mandarin" data-keywords="يوسفي mandarin mandarine tangerine clementine youssef" data-blurb="فصوص يوسفي مسكّرة وريحتها منعشة، متقشرة وجاهزة للأكل كسناك شتوي خفيف.">
+      <div class="card tile" data-name="يوسفي طازج مقشر" data-cat="citrus" data-cats="citrus" data-slug="mandarin" data-keywords="يوسفي mandarin mandarine tangerine clementine youssef" data-blurb="فصوص يوسفي مسكّرة وريحتها منعشة، متقشرة وجاهزة للأكل كسناك شتوي خفيف.">
         <a class="tile-link" href="p/mandarin.html" aria-label="يوسفي طازج مقشر">
         <div class="card-media">
           <img src="img/citrus.jpg?v=12" alt="يوسفي طازج مقشر" loading="lazy" width="1100" height="825">
@@ -175,7 +178,7 @@
         </div>
         </a>
       </div>
-      <div class="card tile" data-name="برتقال بلدي / سكري مقشر" data-cat="citrus" data-slug="orange" data-keywords="برتقال orange borto2an bortoaan burtuqal" data-blurb="فصوص برتقال طازجة ومقشرة وجاهزة للأكل، طعم منعش ومليان فيتامين C.">
+      <div class="card tile" data-name="برتقال بلدي / سكري مقشر" data-cat="citrus" data-cats="citrus" data-slug="orange" data-keywords="برتقال orange borto2an bortoaan burtuqal" data-blurb="فصوص برتقال طازجة ومقشرة وجاهزة للأكل، طعم منعش ومليان فيتامين C.">
         <a class="tile-link" href="p/orange.html" aria-label="برتقال بلدي / سكري مقشر">
         <div class="card-media">
           <img src="img/citrus.jpg?v=12" alt="برتقال بلدي / سكري مقشر" loading="lazy" width="1100" height="825">
@@ -190,7 +193,7 @@
         </div>
         </a>
       </div>
-      <div class="card tile" data-name="أفوكادو كريمي طازج" data-cat="tropical" data-slug="avocado" data-keywords="افوكادو أفوكادو avocado avokado" data-blurb="قوام كريمي ناعم وطعم غني ومغذي، مثالي لمحبي الأكل الصحي والسموذي، أو كإضافة مميزة لطبقك.">
+      <div class="card tile" data-name="أفوكادو كريمي طازج" data-cat="tropical" data-cats="tropical" data-slug="avocado" data-keywords="افوكادو أفوكادو avocado avokado" data-blurb="قوام كريمي ناعم وطعم غني ومغذي، مثالي لمحبي الأكل الصحي والسموذي، أو كإضافة مميزة لطبقك.">
         <a class="tile-link" href="p/avocado.html" aria-label="أفوكادو كريمي طازج">
         <div class="card-media">
           <img src="img/avocado.jpg?v=12" alt="أفوكادو كريمي طازج" loading="lazy" width="1100" height="825">
@@ -205,7 +208,7 @@
         </div>
         </a>
       </div>
-      <div class="card tile" data-name="كنتالوپ طازج" data-cat="mixed" data-slug="melon" data-keywords="كنتالوب كنتالوپ cantaloupe cantaloup melon kantalop" data-blurb="مكعبات كنتالوپ باردة ومنعشة بطعم مسكّر وخفيف، بترطب وتروي في كل قطمة.">
+      <div class="card tile" data-name="كنتالوپ طازج" data-cat="mixed" data-cats="mixed" data-slug="melon" data-keywords="كنتالوب كنتالوپ cantaloupe cantaloup melon kantalop" data-blurb="مكعبات كنتالوپ باردة ومنعشة بطعم مسكّر وخفيف، بترطب وتروي في كل قطمة.">
         <a class="tile-link" href="p/melon.html" aria-label="كنتالوپ طازج">
         <div class="card-media">
           <img src="img/melon.jpg?v=12" alt="كنتالوپ طازج" loading="lazy" width="1100" height="825">
@@ -220,7 +223,7 @@
         </div>
         </a>
       </div>
-      <div class="card tile" data-name="مانجو فاخرة" data-cat="tropical" data-slug="mango" data-keywords="مانجو مانجا mango manga" data-blurb="مكعبات مانجو طبيعية طعمها غني وريحتها تفتح النفس، متقطعة وجاهزة للأكل فوراً بدون مجهود.">
+      <div class="card tile" data-name="مانجو فاخرة" data-cat="tropical" data-cats="tropical" data-slug="mango" data-keywords="مانجو مانجا mango manga" data-blurb="مكعبات مانجو طبيعية طعمها غني وريحتها تفتح النفس، متقطعة وجاهزة للأكل فوراً بدون مجهود.">
         <a class="tile-link" href="p/mango.html" aria-label="مانجو فاخرة">
         <div class="card-media">
           <img src="img/mango.jpg?v=12" alt="مانجو فاخرة" loading="lazy" width="1100" height="825">
@@ -235,7 +238,7 @@
         </div>
         </a>
       </div>
-      <div class="card tile" data-name="بوكس الشمس الذهبية (كنتلوب + مانجو - 800 جرام)" data-cat="mixed" data-slug="golden-sun-box" data-keywords="بوكس كنتلوب مانجو شمس ذهبية فواكه fruit box mango cantaloupe gift" data-blurb="تناغم صيفي لا يُقاوم يجمع بين مكعبات الكنتلوب المسكر وقطع المانجو الفاخرة في بوكس واحد غني ومنعش.">
+      <div class="card tile" data-name="بوكس الشمس الذهبية (كنتلوب + مانجو - 800 جرام)" data-cat="mixed" data-cats="mixed boxes" data-slug="golden-sun-box" data-keywords="بوكس كنتلوب مانجو شمس ذهبية فواكه fruit box mango cantaloupe gift بوكسات بوكس" data-blurb="تناغم صيفي لا يُقاوم يجمع بين مكعبات الكنتلوب المسكر وقطع المانجو الفاخرة في بوكس واحد غني ومنعش.">
         <a class="tile-link" href="p/golden-sun-box.html" aria-label="بوكس الشمس الذهبية (كنتلوب + مانجو - 800 جرام)">
         <div class="card-media">
           <img src="img/golden-sun-box.jpg?v=12" alt="بوكس الشمس الذهبية (كنتلوب + مانجو - 800 جرام)" loading="lazy" width="1100" height="1100">
@@ -250,7 +253,7 @@
         </div>
         </a>
       </div>
-      <div class="card tile" data-name="بوكس الياقوت الذهبي (فراوله+ رمان - 800 جرام)" data-cat="mixed" data-slug="ruby-gold-box" data-keywords="بوكس فراولة رمان ياقوت ذهبي فواكه fruit box strawberry pomegranate gift" data-blurb="مزيج متوازن بين حلاوة الفراوله وحبات الرمان الأحمر المفرط المنعشة، خفيف ومليء بالفيتامينات.">
+      <div class="card tile" data-name="بوكس الياقوت الذهبي (فراوله+ رمان - 800 جرام)" data-cat="mixed" data-cats="mixed boxes" data-slug="ruby-gold-box" data-keywords="بوكس فراولة رمان ياقوت ذهبي فواكه fruit box strawberry pomegranate gift بوكسات بوكس" data-blurb="مزيج متوازن بين حلاوة الفراوله وحبات الرمان الأحمر المفرط المنعشة، خفيف ومليء بالفيتامينات.">
         <a class="tile-link" href="p/ruby-gold-box.html" aria-label="بوكس الياقوت الذهبي (فراوله+ رمان - 800 جرام)">
         <div class="card-media">
           <img src="img/ruby-gold-box.jpg?v=12" alt="بوكس الياقوت الذهبي (فراوله+ رمان - 800 جرام)" loading="lazy" width="1100" height="1100">
@@ -265,7 +268,7 @@
         </div>
         </a>
       </div>
-      <div class="card tile" data-name="بوكس الفرحة (كيوي + برتقال - 800 جرام)" data-cat="mixed" data-slug="farha-box" data-keywords="بوكس فرحة كيوي برتقال فواكه fruit box kiwi orange gift" data-blurb="تشكيلة مبهجة تجمع بين مكعبات وفصوص البرتقال الطازجة، مثالية للضيافة أو سناك خفيف طوال اليوم.">
+      <div class="card tile" data-name="بوكس الفرحة (كيوي + برتقال - 800 جرام)" data-cat="mixed" data-cats="mixed boxes" data-slug="farha-box" data-keywords="بوكس فرحة كيوي برتقال فواكه fruit box kiwi orange gift بوكسات بوكس" data-blurb="تشكيلة مبهجة تجمع بين مكعبات وفصوص البرتقال الطازجة، مثالية للضيافة أو سناك خفيف طوال اليوم.">
         <a class="tile-link" href="p/farha-box.html" aria-label="بوكس الفرحة (كيوي + برتقال - 800 جرام)">
         <div class="card-media">
           <img src="img/farha-box.jpg?v=12" alt="بوكس الفرحة (كيوي + برتقال - 800 جرام)" loading="lazy" width="1100" height="1100">
@@ -280,7 +283,7 @@
         </div>
         </a>
       </div>
-      <div class="card tile" data-name="بوكس المزاج الملكي (مانجو + رمان - 800 جرام)" data-cat="mixed" data-slug="royal-mood-box" data-keywords="بوكس مزاج ملكي مانجو رمان فواكه fruit box mango pomegranate gift" data-blurb="الخلطة المفضلة لعشاق الطعم القوي؛ قطع المانجو الغنية مع حبات الرمان الطازجة في تجربة طعم لا تُنسى.">
+      <div class="card tile" data-name="بوكس المزاج الملكي (مانجو + رمان - 800 جرام)" data-cat="mixed" data-cats="mixed boxes" data-slug="royal-mood-box" data-keywords="بوكس مزاج ملكي مانجو رمان فواكه fruit box mango pomegranate gift بوكسات بوكس" data-blurb="الخلطة المفضلة لعشاق الطعم القوي؛ قطع المانجو الغنية مع حبات الرمان الطازجة في تجربة طعم لا تُنسى.">
         <a class="tile-link" href="p/royal-mood-box.html" aria-label="بوكس المزاج الملكي (مانجو + رمان - 800 جرام)">
         <div class="card-media">
           <img src="img/royal-mood-box.jpg?v=12" alt="بوكس المزاج الملكي (مانجو + رمان - 800 جرام)" loading="lazy" width="1100" height="1100">
@@ -295,7 +298,7 @@
         </div>
         </a>
       </div>
-      <div class="card tile" data-name="بوكس الصيف الاستوائي (رمان + مانجو + أناناس + كنتالوب - 800 جرام)" data-cat="mixed" data-slug="tropical-summer-box" data-keywords="بوكس صيف استوائي رمان مانجو أناناس كنتالوب فواكه fruit box pineapple gift" data-blurb="تشكيلة الصيف المتكاملة التي تجمع بين حلاوة الكنتالوب والرمان مع قوام المانجو ونكهة الأناناس الاستوائي المنعش.">
+      <div class="card tile" data-name="بوكس الصيف الاستوائي (رمان + مانجو + أناناس + كنتالوب - 800 جرام)" data-cat="mixed" data-cats="mixed boxes" data-slug="tropical-summer-box" data-keywords="بوكس صيف استوائي رمان مانجو أناناس كنتالوب فواكه fruit box pineapple gift بوكسات بوكس" data-blurb="تشكيلة الصيف المتكاملة التي تجمع بين حلاوة الكنتالوب والرمان مع قوام المانجو ونكهة الأناناس الاستوائي المنعش.">
         <a class="tile-link" href="p/tropical-summer-box.html" aria-label="بوكس الصيف الاستوائي (رمان + مانجو + أناناس + كنتالوب - 800 جرام)">
         <div class="card-media">
           <img src="img/tropical-summer-box.jpg?v=12" alt="بوكس الصيف الاستوائي (رمان + مانجو + أناناس + كنتالوب - 800 جرام)" loading="lazy" width="1100" height="1100">
@@ -310,7 +313,7 @@
         </div>
         </a>
       </div>
-      <div class="card tile" data-name="بوكس السعادة المشكل (مانجو + فراولة + كيوي + رمان - 800 جرام)" data-cat="mixed" data-slug="happiness-box" data-keywords="بوكس سعادة مشكل مانجو فراولة كيوي رمان هدايا فواكه fruit box gift" data-blurb="بوكس الهدايا والضيافة المميز، يضم تشكيلة فاخرة من قطع المانجو، شرائح الكيوي، الفراولة، وحبات الرمان الطازجة.">
+      <div class="card tile" data-name="بوكس السعادة المشكل (مانجو + فراولة + كيوي + رمان - 800 جرام)" data-cat="mixed" data-cats="mixed boxes" data-slug="happiness-box" data-keywords="بوكس سعادة مشكل مانجو فراولة كيوي رمان هدايا فواكه fruit box gift بوكسات بوكس" data-blurb="بوكس الهدايا والضيافة المميز، يضم تشكيلة فاخرة من قطع المانجو، شرائح الكيوي، الفراولة، وحبات الرمان الطازجة.">
         <a class="tile-link" href="p/happiness-box.html" aria-label="بوكس السعادة المشكل (مانجو + فراولة + كيوي + رمان - 800 جرام)">
         <div class="card-media">
           <img src="img/happiness-box.jpg?v=12" alt="بوكس السعادة المشكل (مانجو + فراولة + كيوي + رمان - 800 جرام)" loading="lazy" width="1100" height="1100">
@@ -325,7 +328,7 @@
         </div>
         </a>
       </div>
-      <div class="card tile" data-name="بوكس VIP المشكل (أناناس + كريز + رمان + خوخ - 800 جرام)" data-cat="mixed" data-slug="vip-box" data-keywords="بوكس vip مشكل أناناس كريز رمان خوخ هدايا فواكه fruit box premium gift" data-blurb="أرقى تشكيلة فواكه مختارة بعناية للمناسبات الخاصة والهدايا، تجمع بين الأناناس، الكريز، الرمان، وشرائح الخوخ الطازجة.">
+      <div class="card tile" data-name="بوكس VIP المشكل (أناناس + كريز + رمان + خوخ - 800 جرام)" data-cat="mixed" data-cats="mixed boxes" data-slug="vip-box" data-keywords="بوكس vip مشكل أناناس كريز رمان خوخ هدايا فواكه fruit box premium gift بوكسات بوكس" data-blurb="أرقى تشكيلة فواكه مختارة بعناية للمناسبات الخاصة والهدايا، تجمع بين الأناناس، الكريز، الرمان، وشرائح الخوخ الطازجة.">
         <a class="tile-link" href="p/vip-box.html" aria-label="بوكس VIP المشكل (أناناس + كريز + رمان + خوخ - 800 جرام)">
         <div class="card-media">
           <img src="img/vip-box.jpg?v=12" alt="بوكس VIP المشكل (أناناس + كريز + رمان + خوخ - 800 جرام)" loading="lazy" width="1100" height="1100">
@@ -340,7 +343,7 @@
         </div>
         </a>
       </div>
-      <div class="card tile" data-name="بوكس الواحة (رمان + يوسفي - 800 جرام)" data-cat="mixed" data-slug="wahat-box" data-keywords="بوكس واحة رمان يوسفي فواكه fruit box mandarin pomegranate" data-blurb="مذاق مصري أصيل ومنعش يجمع بين فصوص اليوسفي المقشرة بعناية وحبات الرمان الأحمر الطازجة.">
+      <div class="card tile" data-name="بوكس الواحة (رمان + يوسفي - 800 جرام)" data-cat="mixed" data-cats="mixed boxes" data-slug="wahat-box" data-keywords="بوكس واحة رمان يوسفي فواكه fruit box mandarin pomegranate بوكسات بوكس" data-blurb="مذاق مصري أصيل ومنعش يجمع بين فصوص اليوسفي المقشرة بعناية وحبات الرمان الأحمر الطازجة.">
         <a class="tile-link" href="p/wahat-box.html" aria-label="بوكس الواحة (رمان + يوسفي - 800 جرام)">
         <div class="card-media">
           <img src="img/wahat-box.jpg?v=12" alt="بوكس الواحة (رمان + يوسفي - 800 جرام)" loading="lazy" width="1100" height="1100">
@@ -355,7 +358,7 @@
         </div>
         </a>
       </div>
-      <div class="card tile" data-name="بوكس العويس الفاخر (مانجو عويس + جوافه - 800 جرام)" data-cat="mixed" data-slug="owais-box" data-keywords="بوكس عويس مانجو جوافة فواكه fruit box mango guava premium" data-blurb="أفخم ثنائي صيفي؛ شرائح مانجو العويس الفاخرة مع مكعبات الجوافه لعشاق الجودة العالية.">
+      <div class="card tile" data-name="بوكس العويس الفاخر (مانجو عويس + جوافه - 800 جرام)" data-cat="mixed" data-cats="mixed boxes" data-slug="owais-box" data-keywords="بوكس عويس مانجو جوافة فواكه fruit box mango guava premium بوكسات بوكس" data-blurb="أفخم ثنائي صيفي؛ شرائح مانجو العويس الفاخرة مع مكعبات الجوافه لعشاق الجودة العالية.">
         <a class="tile-link" href="p/owais-box.html" aria-label="بوكس العويس الفاخر (مانجو عويس + جوافه - 800 جرام)">
         <div class="card-media">
           <img src="img/owais-box.jpg?v=12" alt="بوكس العويس الفاخر (مانجو عويس + جوافه - 800 جرام)" loading="lazy" width="1100" height="1100">
@@ -370,7 +373,7 @@
         </div>
         </a>
       </div>
-      <div class="card tile" data-name="عصير ليمون بالنعناع" data-cat="juice" data-slug="juice-lemon-mint" data-keywords="عصير ليمون نعناع juice lemon mint عصائر مشروب" data-blurb="مزيج الانتعاش المثالي من الليمون الطازج مع أوراق النعناع الأخضر الفريش، يروي عطشك ويعدل مزاجك.">
+      <div class="card tile" data-name="عصير ليمون بالنعناع" data-cat="juice" data-cats="juice" data-slug="juice-lemon-mint" data-keywords="عصير ليمون نعناع juice lemon mint عصائر مشروب" data-blurb="مزيج الانتعاش المثالي من الليمون الطازج مع أوراق النعناع الأخضر الفريش، يروي عطشك ويعدل مزاجك.">
         <a class="tile-link" href="p/juice-lemon-mint.html" aria-label="عصير ليمون بالنعناع">
         <div class="card-media">
           <img src="img/juice-lemon.jpg?v=12" alt="عصير ليمون بالنعناع" loading="lazy" width="1100" height="1100">
@@ -385,7 +388,7 @@
         </div>
         </a>
       </div>
-      <div class="card tile" data-name="عصير مانجو فريش" data-cat="juice" data-slug="juice-mango" data-keywords="عصير مانجو juice mango عصائر مشروب" data-blurb="مانجو طبيعية 100% بقوام ثقيل وطعم مركز لا يُقاوم لعشاق المانجو الحقيقية.">
+      <div class="card tile" data-name="عصير مانجو فريش" data-cat="juice" data-cats="juice" data-slug="juice-mango" data-keywords="عصير مانجو juice mango عصائر مشروب" data-blurb="مانجو طبيعية 100% بقوام ثقيل وطعم مركز لا يُقاوم لعشاق المانجو الحقيقية.">
         <a class="tile-link" href="p/juice-mango.html" aria-label="عصير مانجو فريش">
         <div class="card-media">
           <img src="img/juice-mango.jpg?v=12" alt="عصير مانجو فريش" loading="lazy" width="1100" height="1100">
@@ -400,7 +403,7 @@
         </div>
         </a>
       </div>
-      <div class="card tile" data-name="عصير جوافة باللبن" data-cat="juice" data-slug="juice-guava-milk" data-keywords="عصير جوافة لبن حليب juice guava milk عصائر مشروب" data-blurb="تناغم رائع بين الجوافة الفريش والحليب الطبيعي لقوام كريمي ناعم ومذاق غني ومشبع.">
+      <div class="card tile" data-name="عصير جوافة باللبن" data-cat="juice" data-cats="juice" data-slug="juice-guava-milk" data-keywords="عصير جوافة لبن حليب juice guava milk عصائر مشروب" data-blurb="تناغم رائع بين الجوافة الفريش والحليب الطبيعي لقوام كريمي ناعم ومذاق غني ومشبع.">
         <a class="tile-link" href="p/juice-guava-milk.html" aria-label="عصير جوافة باللبن">
         <div class="card-media">
           <img src="img/juice-guava.jpg?v=12" alt="عصير جوافة باللبن" loading="lazy" width="1100" height="1100">
@@ -415,7 +418,7 @@
         </div>
         </a>
       </div>
-      <div class="card tile" data-name="عصير فراولة باللبن" data-cat="juice" data-slug="juice-strawberry-milk" data-keywords="عصير فراولة لبن حليب juice strawberry milk عصائر مشروب" data-blurb="فراولة طازجة ممزوجة بالحليب الطبيعي لتعطيك مذاقاً كريمياً لذيذاً ومغذياً في كل وقت.">
+      <div class="card tile" data-name="عصير فراولة باللبن" data-cat="juice" data-cats="juice" data-slug="juice-strawberry-milk" data-keywords="عصير فراولة لبن حليب juice strawberry milk عصائر مشروب" data-blurb="فراولة طازجة ممزوجة بالحليب الطبيعي لتعطيك مذاقاً كريمياً لذيذاً ومغذياً في كل وقت.">
         <a class="tile-link" href="p/juice-strawberry-milk.html" aria-label="عصير فراولة باللبن">
         <div class="card-media">
           <img src="img/juice-strawberry.jpg?v=12" alt="عصير فراولة باللبن" loading="lazy" width="1100" height="1100">
@@ -430,7 +433,7 @@
         </div>
         </a>
       </div>
-      <div class="card tile" data-name="عصير كيوي فريش" data-cat="juice" data-slug="juice-kiwi" data-keywords="عصير كيوي juice kiwi عصائر مشروب" data-blurb="حبات الكيوي الطازجة بمذاقها الاستوائي المنعش وفوائدها العالية، محضر فريش لانتعاش فوري.">
+      <div class="card tile" data-name="عصير كيوي فريش" data-cat="juice" data-cats="juice" data-slug="juice-kiwi" data-keywords="عصير كيوي juice kiwi عصائر مشروب" data-blurb="حبات الكيوي الطازجة بمذاقها الاستوائي المنعش وفوائدها العالية، محضر فريش لانتعاش فوري.">
         <a class="tile-link" href="p/juice-kiwi.html" aria-label="عصير كيوي فريش">
         <div class="card-media">
           <img src="img/juice-kiwi.jpg?v=12" alt="عصير كيوي فريش" loading="lazy" width="1100" height="1100">
@@ -445,7 +448,7 @@
         </div>
         </a>
       </div>
-      <div class="card tile" data-name="عصير كركديه فريش" data-cat="juice" data-slug="juice-karkade" data-keywords="عصير كركديه كركدية juice karkade hibiscus عصائر مشروب" data-blurb="أوراق الكركديه الأسواني الفاخرة محضرة طازجة بمذاق متوازن بين المزازة الطبيعية والحلاوة المظبوطة، ولون ياقوتي غني يروي العطش وينعش الحواس.">
+      <div class="card tile" data-name="عصير كركديه فريش" data-cat="juice" data-cats="juice" data-slug="juice-karkade" data-keywords="عصير كركديه كركدية juice karkade hibiscus عصائر مشروب" data-blurb="أوراق الكركديه الأسواني الفاخرة محضرة طازجة بمذاق متوازن بين المزازة الطبيعية والحلاوة المظبوطة، ولون ياقوتي غني يروي العطش وينعش الحواس.">
         <a class="tile-link" href="p/juice-karkade.html" aria-label="عصير كركديه فريش">
         <div class="card-media">
           <img src="img/juice-karkade.jpg?v=12" alt="عصير كركديه فريش" loading="lazy" width="1100" height="1100">
@@ -460,7 +463,7 @@
         </div>
         </a>
       </div>
-      <div class="card tile" data-name="عصير أفوكادو بالعسل" data-cat="juice" data-slug="juice-avocado-honey" data-keywords="عصير افوكادو أفوكادو عسل juice avocado honey عصائر مشروب" data-blurb="أفوكادو طازج بقوام كريمي فاخر محلى بعسل النحل الطبيعي، مشروب الطاقة والرفاهية الأول.">
+      <div class="card tile" data-name="عصير أفوكادو بالعسل" data-cat="juice" data-cats="juice" data-slug="juice-avocado-honey" data-keywords="عصير افوكادو أفوكادو عسل juice avocado honey عصائر مشروب" data-blurb="أفوكادو طازج بقوام كريمي فاخر محلى بعسل النحل الطبيعي، مشروب الطاقة والرفاهية الأول.">
         <a class="tile-link" href="p/juice-avocado-honey.html" aria-label="عصير أفوكادو بالعسل">
         <div class="card-media">
           <img src="img/juice-avocado-honey.jpg?v=12" alt="عصير أفوكادو بالعسل" loading="lazy" width="1100" height="1100">
@@ -475,7 +478,7 @@
         </div>
         </a>
       </div>
-      <div class="card tile" data-name="عصير رمان فريش" data-cat="juice" data-slug="juice-pomegranate" data-keywords="عصير رمان juice pomegranate rumman عصائر مشروب" data-blurb="حبات الرمان الأحمر الطازجة معصورة بعناية لتمنحك مزيجاً متوازناً بين الحلاوة واللوذعة الخفيفة.">
+      <div class="card tile" data-name="عصير رمان فريش" data-cat="juice" data-cats="juice" data-slug="juice-pomegranate" data-keywords="عصير رمان juice pomegranate rumman عصائر مشروب" data-blurb="حبات الرمان الأحمر الطازجة معصورة بعناية لتمنحك مزيجاً متوازناً بين الحلاوة واللوذعة الخفيفة.">
         <a class="tile-link" href="p/juice-pomegranate.html" aria-label="عصير رمان فريش">
         <div class="card-media">
           <img src="img/juice-pomegranate.jpg?v=12" alt="عصير رمان فريش" loading="lazy" width="1100" height="1100">
@@ -490,7 +493,7 @@
         </div>
         </a>
       </div>
-      <div class="card tile" data-name="عصير فراولة بالنعناع" data-cat="juice" data-slug="juice-strawberry-mint" data-keywords="عصير فراولة نعناع juice strawberry mint عصائر مشروب" data-blurb="فراولة طازجة مع أوراق النعناع الأخضر الفريش، مزيج يجمع بين الطعم الحلو والانتعاش الفوري في كل رشفة.">
+      <div class="card tile" data-name="عصير فراولة بالنعناع" data-cat="juice" data-cats="juice" data-slug="juice-strawberry-mint" data-keywords="عصير فراولة نعناع juice strawberry mint عصائر مشروب" data-blurb="فراولة طازجة مع أوراق النعناع الأخضر الفريش، مزيج يجمع بين الطعم الحلو والانتعاش الفوري في كل رشفة.">
         <a class="tile-link" href="p/juice-strawberry-mint.html" aria-label="عصير فراولة بالنعناع">
         <div class="card-media">
           <img src="img/juice-strawberry-mint.jpg?v=12" alt="عصير فراولة بالنعناع" loading="lazy" width="1100" height="1100">
@@ -505,7 +508,7 @@
         </div>
         </a>
       </div>
-      <div class="card tile" data-name="عصير كنتالوب فريش" data-cat="juice" data-slug="juice-cantaloupe" data-keywords="عصير كنتالوب كنتالوپ juice cantaloupe melon عصائر مشروب" data-blurb="كنتالوب طازج منتقى بعناية ومعصور فريش بقوام ناعم وحلاوة طبيعية خفيفة ومنعشة.">
+      <div class="card tile" data-name="عصير كنتالوب فريش" data-cat="juice" data-cats="juice" data-slug="juice-cantaloupe" data-keywords="عصير كنتالوب كنتالوپ juice cantaloupe melon عصائر مشروب" data-blurb="كنتالوب طازج منتقى بعناية ومعصور فريش بقوام ناعم وحلاوة طبيعية خفيفة ومنعشة.">
         <a class="tile-link" href="p/juice-cantaloupe.html" aria-label="عصير كنتالوب فريش">
         <div class="card-media">
           <img src="img/juice-cantaloupe.jpg?v=12" alt="عصير كنتالوب فريش" loading="lazy" width="1100" height="1100">
@@ -520,7 +523,7 @@
         </div>
         </a>
       </div>
-      <div class="card tile" data-name="عصير سوبيا فريش" data-cat="juice" data-slug="juice-sobia" data-keywords="عصير سوبيا جوز الهند juice sobia coconut عصائر مشروب" data-blurb="سوبيا طبيعية بقوام كريمي ناعم ومذاق جوز الهند الغني، محضرة طازجة ومثلجة تروي العطش وتعدّل المزاج.">
+      <div class="card tile" data-name="عصير سوبيا فريش" data-cat="juice" data-cats="juice" data-slug="juice-sobia" data-keywords="عصير سوبيا جوز الهند juice sobia coconut عصائر مشروب" data-blurb="سوبيا طبيعية بقوام كريمي ناعم ومذاق جوز الهند الغني، محضرة طازجة ومثلجة تروي العطش وتعدّل المزاج.">
         <a class="tile-link" href="p/juice-sobia.html" aria-label="عصير سوبيا فريش">
         <div class="card-media">
           <img src="img/juice-sobia.jpg?v=12" alt="عصير سوبيا فريش" loading="lazy" width="1100" height="1100">
@@ -535,7 +538,7 @@
         </div>
         </a>
       </div>
-      <div class="card tile" data-name="عصير برقوق فريش" data-cat="juice" data-slug="juice-plum" data-keywords="عصير برقوق juice plum عصائر مشروب" data-blurb="برقوق أحمر طازج بمذاقه المميز الذي يجمع بين الحلاوة واللوذعة الطبيعية المنعشة، محضر فريش بدون أي إضافات.">
+      <div class="card tile" data-name="عصير برقوق فريش" data-cat="juice" data-cats="juice" data-slug="juice-plum" data-keywords="عصير برقوق juice plum عصائر مشروب" data-blurb="برقوق أحمر طازج بمذاقه المميز الذي يجمع بين الحلاوة واللوذعة الطبيعية المنعشة، محضر فريش بدون أي إضافات.">
         <a class="tile-link" href="p/juice-plum.html" aria-label="عصير برقوق فريش">
         <div class="card-media">
           <img src="img/juice-plum.jpg?v=12" alt="عصير برقوق فريش" loading="lazy" width="1100" height="1100">
@@ -550,7 +553,7 @@
         </div>
         </a>
       </div>
-      <div class="card tile" data-name="كاجو جامبو محمص" data-cat="nuts" data-slug="cashew" data-keywords="كاجو كاجو جامبو cashew cashews nuts مكسرات محمص" data-blurb="حبات الكاجو الفاخرة كبيرة الحجم، محمصة بعناية لتمنحك قرمشة مثالية ومذاقاً غنياً يذوب في الفم، سناك صحي ولذيذ في كل وقت.">
+      <div class="card tile" data-name="كاجو جامبو محمص" data-cat="nuts" data-cats="nuts" data-slug="cashew" data-keywords="كاجو كاجو جامبو cashew cashews nuts مكسرات محمص" data-blurb="حبات الكاجو الفاخرة كبيرة الحجم، محمصة بعناية لتمنحك قرمشة مثالية ومذاقاً غنياً يذوب في الفم، سناك صحي ولذيذ في كل وقت.">
         <a class="tile-link" href="p/cashew.html" aria-label="كاجو جامبو محمص">
         <div class="card-media">
           <img src="img/cashew.jpg?v=12" alt="كاجو جامبو محمص" loading="lazy" width="1100" height="825">
@@ -565,7 +568,7 @@
         </div>
         </a>
       </div>
-      <div class="card tile" data-name="فستق فريشلي فاخر" data-cat="nuts" data-slug="pistachio" data-keywords="فستق pistachio pistachios nuts مكسرات محمص" data-blurb="فستق منتقى بعناية بقرمشة مميزة ونكهة أصلية غنية، محمص بدرجة مثالية ليكون رفيقك المفضل مع القهوة أو للضيافة.">
+      <div class="card tile" data-name="فستق فريشلي فاخر" data-cat="nuts" data-cats="nuts" data-slug="pistachio" data-keywords="فستق pistachio pistachios nuts مكسرات محمص" data-blurb="فستق منتقى بعناية بقرمشة مميزة ونكهة أصلية غنية، محمص بدرجة مثالية ليكون رفيقك المفضل مع القهوة أو للضيافة.">
         <a class="tile-link" href="p/pistachio.html" aria-label="فستق فريشلي فاخر">
         <div class="card-media">
           <img src="img/pistachio.jpg?v=12" alt="فستق فريشلي فاخر" loading="lazy" width="1100" height="825">
@@ -580,7 +583,7 @@
         </div>
         </a>
       </div>
-      <div class="card tile" data-name="عين جمل فريشلي" data-cat="nuts" data-slug="walnut" data-keywords="عين جمل جوز عين الجمل walnut walnuts nuts مكسرات" data-blurb="عين الجمل الطازجة بقوامها المقرمش ومذاقها الغني بأوميجا 3، مثالية للأكل مباشرة أو للإضافة على الحلويات والسلطات.">
+      <div class="card tile" data-name="عين جمل فريشلي" data-cat="nuts" data-cats="nuts" data-slug="walnut" data-keywords="عين جمل جوز عين الجمل walnut walnuts nuts مكسرات" data-blurb="عين الجمل الطازجة بقوامها المقرمش ومذاقها الغني بأوميجا 3، مثالية للأكل مباشرة أو للإضافة على الحلويات والسلطات.">
         <a class="tile-link" href="p/walnut.html" aria-label="عين جمل فريشلي">
         <div class="card-media">
           <img src="img/walnut.jpg?v=12" alt="عين جمل فريشلي" loading="lazy" width="1100" height="825">
@@ -595,7 +598,7 @@
         </div>
         </a>
       </div>
-      <div class="card tile" data-name="لب أبيض فريشلي" data-cat="nuts" data-slug="white-seeds" data-keywords="لب ابيض لب سوري white seeds pumpkin seeds مكسرات محمص مملح" data-blurb="حبات اللب الأبيض كبيرة الحجم والممتلئة، محمصة ومملحة بعناية لتمنحك قرمشة مثالية ومذاقاً غنياً لا يُقاوم.">
+      <div class="card tile" data-name="لب أبيض فريشلي" data-cat="nuts" data-cats="nuts" data-slug="white-seeds" data-keywords="لب ابيض لب سوري white seeds pumpkin seeds مكسرات محمص مملح" data-blurb="حبات اللب الأبيض كبيرة الحجم والممتلئة، محمصة ومملحة بعناية لتمنحك قرمشة مثالية ومذاقاً غنياً لا يُقاوم.">
         <a class="tile-link" href="p/white-seeds.html" aria-label="لب أبيض فريشلي">
         <div class="card-media">
           <img src="img/white-seeds.jpg?v=12" alt="لب أبيض فريشلي" loading="lazy" width="1100" height="825">
@@ -610,7 +613,7 @@
         </div>
         </a>
       </div>
-      <div class="card tile" data-name="فول سوداني محمص مقشر" data-cat="nuts" data-slug="peanuts" data-keywords="فول سوداني فول سودانى سوداني peanuts مكسرات محمص مقشر" data-blurb="حبات الفول السوداني البلدي الفاخرة، محمصة طازجة بقرمشة رائعة ونكهة غنية ومغذية تناسب كل الأوقات.">
+      <div class="card tile" data-name="فول سوداني محمص مقشر" data-cat="nuts" data-cats="nuts" data-slug="peanuts" data-keywords="فول سوداني فول سودانى سوداني peanuts مكسرات محمص مقشر" data-blurb="حبات الفول السوداني البلدي الفاخرة، محمصة طازجة بقرمشة رائعة ونكهة غنية ومغذية تناسب كل الأوقات.">
         <a class="tile-link" href="p/peanuts.html" aria-label="فول سوداني محمص مقشر">
         <div class="card-media">
           <img src="img/peanuts.jpg?v=12" alt="فول سوداني محمص مقشر" loading="lazy" width="1100" height="825">
@@ -625,7 +628,7 @@
         </div>
         </a>
       </div>
-      <div class="card tile" data-name="لب سوري محمص" data-cat="nuts" data-slug="sunflower-seeds" data-keywords="لب سوري لب sunflower seeds مكسرات محمص" data-blurb="حبات اللب السوري الطازجة والمقرمشة، محمصة يومياً لتحتفظ بطعمها الغني وقرمشتها المميزة في كل حبة">
+      <div class="card tile" data-name="لب سوري محمص" data-cat="nuts" data-cats="nuts" data-slug="sunflower-seeds" data-keywords="لب سوري لب sunflower seeds مكسرات محمص" data-blurb="حبات اللب السوري الطازجة والمقرمشة، محمصة يومياً لتحتفظ بطعمها الغني وقرمشتها المميزة في كل حبة">
         <a class="tile-link" href="p/sunflower-seeds.html" aria-label="لب سوري محمص">
         <div class="card-media">
           <img src="img/sunflower-seeds.jpg?v=12" alt="لب سوري محمص" loading="lazy" width="1100" height="825">
@@ -640,7 +643,7 @@
         </div>
         </a>
       </div>
-      <div class="card tile" data-name="بوكس المكسرات الملكي (5 أقسام)" data-cat="nuts" data-slug="royal-box" data-keywords="بوكس مكسرات ملكي ضيافة هدايا هدية royal box gift nuts" data-blurb="بوكس الضيافة والهدايا الفاخر يضم 5 أصناف منتقاة بعناية ومحمصة بدرجة مثالية (كاجو جامبو، فستق حلبي، لوز أمريكي، عين جمل قلب، وبندق محمص)، قرمشة مثالية وطعم غني يليق بمناسباتك وضيوفك.">
+      <div class="card tile" data-name="بوكس المكسرات الملكي (5 أقسام)" data-cat="nuts" data-cats="nuts boxes" data-slug="royal-box" data-keywords="بوكس مكسرات ملكي ضيافة هدايا هدية royal box gift nuts بوكسات بوكس" data-blurb="بوكس الضيافة والهدايا الفاخر يضم 5 أصناف منتقاة بعناية ومحمصة بدرجة مثالية (كاجو جامبو، فستق حلبي، لوز أمريكي، عين جمل قلب، وبندق محمص)، قرمشة مثالية وطعم غني يليق بمناسباتك وضيوفك.">
         <a class="tile-link" href="p/royal-box.html" aria-label="بوكس المكسرات الملكي (5 أقسام)">
         <div class="card-media">
           <img src="img/royal-box.jpg?v=12" alt="بوكس المكسرات الملكي (5 أقسام)" loading="lazy" width="1100" height="1100">
@@ -655,7 +658,7 @@
         </div>
         </a>
       </div>
-      <div class="card tile" data-name="بوكس التسالي الفاخر (4 أقسام)" data-cat="nuts" data-slug="snack-box" data-keywords="بوكس تسالي مكسرات ضيافة هدايا لب فول سوداني snack box gift" data-blurb="تشكيلة مقرمشة وطازجة تجمع 4 من أفضل أنواع التسالي في بوكس واحد مقسم بعناية (لب أبيض سوبر، لب سوبر، لب سوري محمص، وفول سوداني مقشر)، محمصة يومياً لتكمل سهراتك ولمّة العيلة والأصحاب.">
+      <div class="card tile" data-name="بوكس التسالي الفاخر (4 أقسام)" data-cat="nuts" data-cats="nuts boxes" data-slug="snack-box" data-keywords="بوكس تسالي مكسرات ضيافة هدايا لب فول سوداني snack box gift بوكسات بوكس" data-blurb="تشكيلة مقرمشة وطازجة تجمع 4 من أفضل أنواع التسالي في بوكس واحد مقسم بعناية (لب أبيض سوبر، لب سوبر، لب سوري محمص، وفول سوداني مقشر)، محمصة يومياً لتكمل سهراتك ولمّة العيلة والأصحاب.">
         <a class="tile-link" href="p/snack-box.html" aria-label="بوكس التسالي الفاخر (4 أقسام)">
         <div class="card-media">
           <img src="img/snack-box.jpg?v=12" alt="بوكس التسالي الفاخر (4 أقسام)" loading="lazy" width="1100" height="1100">
@@ -722,6 +725,6 @@
 </a>
 
 
-<script src="app.js?v=8"></script>
+<script src="app.js?v=9"></script>
 </body>
 </html>

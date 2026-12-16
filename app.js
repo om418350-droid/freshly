@@ -113,7 +113,8 @@
       var q = normalize(state.q);
       var shown = 0;
       cards.forEach(function (card) {
-        var okCat = state.cat === "all" || card.getAttribute("data-cat") === state.cat;
+        var okCat = state.cat === "all" || (card.getAttribute("data-cats") || card.getAttribute("data-cat") || "")
+          .split(/\s+/).indexOf(state.cat) > -1;
         var ok = okCat && matches(card, q);
         card.hidden = !ok;
         if (ok) shown++;
@@ -130,6 +131,7 @@
         var on = b.getAttribute("data-cat") === cat;
         b.classList.toggle("is-on", on);
         b.setAttribute("aria-pressed", on ? "true" : "false");
+        if (on && b.scrollIntoView) b.scrollIntoView({ inline: "center", block: "nearest" });
       });
       render();
     };

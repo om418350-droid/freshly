@@ -14,6 +14,7 @@ CATS = {
     "mixed": "فواكه متنوعة",
     "juice": "عصائر",
     "nuts": "مكسرات",
+    "boxes": "البوكسات",
 }
 
 # label, price (EGP)
@@ -376,6 +377,13 @@ PRODUCTS = [
     ),
 ]
 
+# every gift box also lives in its own «البوكسات» category, on top of its food category
+for _p in PRODUCTS:
+    if "بوكس" in _p["name"]:
+        _p["extra_cats"] = ("boxes",)
+        if "بوكسات" not in _p["keywords"]:
+            _p["keywords"] = _p["keywords"] + " بوكسات بوكس"
+
 
 def fmt_price(value):
     if float(value).is_integer():
@@ -446,7 +454,7 @@ def card(p):
         actions = '<a class="tile-cta" href="' + href + '">اختار الكمية</a>'
     else:
         actions = '<a class="tile-cta" href="' + href + '">اختار الوزن</a>'
-    return f"""      <div class="card tile" data-name="{name}" data-cat="{p['cat']}" data-slug="{p['slug']}" data-keywords="{html.escape(p['keywords'], quote=True)}" data-blurb="{blurb}">
+    return f"""      <div class="card tile" data-name="{name}" data-cat="{p['cat']}" data-cats="{' '.join((p['cat'],) + tuple(p.get('extra_cats', ())))}" data-slug="{p['slug']}" data-keywords="{html.escape(p['keywords'], quote=True)}" data-blurb="{blurb}">
         <a class="tile-link" href="{href}" aria-label="{name}">
         <div class="card-media">
           <img src="{p['img']}" alt="{name}" loading="lazy" {img_dims(p)}>
@@ -470,7 +478,7 @@ TEMPLATE = """<!doctype html>
 <meta property="og:image" content="img/mango.jpg">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%2322361b'/%3E%3Ctext x='32' y='45' font-family='Georgia,serif' font-size='38' font-weight='bold' fill='%23c9a24a' text-anchor='middle'%3EF%3C/text%3E%3C/svg%3E">
 <link rel="stylesheet" href="fonts/fonts.css">
-<link rel="stylesheet" href="styles.css?v=14">
+<link rel="stylesheet" href="styles.css?v=15">
 </head>
 <body>
 
@@ -492,6 +500,7 @@ TEMPLATE = """<!doctype html>
       <a href="#products" data-cat-link="mixed">فواكه متنوعة</a>
       <a href="#products" data-cat-link="juice">عصائر</a>
       <a href="#products" data-cat-link="nuts">مكسرات</a>
+      <a href="#products" data-cat-link="boxes">البوكسات</a>
       <a href="#why">ليه فريشلي</a>
     </nav>
     <div class="head-icons">
@@ -518,6 +527,7 @@ TEMPLATE = """<!doctype html>
     <a href="#products" data-cat-link="mixed" data-close>فواكه متنوعة</a>
     <a href="#products" data-cat-link="juice" data-close>عصائر</a>
     <a href="#products" data-cat-link="nuts" data-close>مكسرات</a>
+    <a href="#products" data-cat-link="boxes" data-close>البوكسات</a>
     <a href="#why" data-close>ليه فريشلي</a>
     <a href="#how" data-close>إزاي تطلب</a>
   </nav>
@@ -539,7 +549,7 @@ TEMPLATE = """<!doctype html>
     <div class="find-inner">
       <label class="search" for="search">
         <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.6-3.6"/></svg>
-        <input id="search" type="search" placeholder="دوّر على فاكهة: مانجا، جوافة، كيوي…" autocomplete="off">
+        <input id="search" type="search" placeholder="دوّر على صنف: مانجا، بوكس، كيوي…" autocomplete="off">
       </label>
       <div class="filter-chips" role="group" aria-label="فلتر الأقسام">
         <button type="button" class="fchip is-on" data-cat="all" aria-pressed="true">الكل</button>
@@ -548,6 +558,7 @@ TEMPLATE = """<!doctype html>
         <button type="button" class="fchip" data-cat="mixed" aria-pressed="false">فواكه متنوعة</button>
         <button type="button" class="fchip" data-cat="juice" aria-pressed="false">عصائر</button>
         <button type="button" class="fchip" data-cat="nuts" aria-pressed="false">مكسرات</button>
+        <button type="button" class="fchip" data-cat="boxes" aria-pressed="false">البوكسات</button>
       </div>
     </div>
   </section>
@@ -611,7 +622,7 @@ TEMPLATE = """<!doctype html>
 </a>
 
 
-<script src="app.js?v=8"></script>
+<script src="app.js?v=9"></script>
 </body>
 </html>
 """
