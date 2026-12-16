@@ -289,17 +289,36 @@ def card_weights(p):
     return ["200 جرام", "500 جرام"], p["prices"][0]
 
 
-def card_body(p):
-    """Name, weight options, the smallest weight's price, and the card button."""
+def card_info(p):
+    """Name, weight options, and the smallest weight's price."""
     name = html.escape(p["name"])
     labels, low = card_weights(p)
     pills = "".join("<span>%s</span>" % html.escape(label) for label in labels)
+    unit = ' data-unit="%s"' % fmt_price(p["price"]) if p.get("price") else ""
     return (
-        '        <div class="tile-body">\n'
         '          <h3 class="tile-name">' + name + '</h3>\n'
         '          <p class="tile-weights">' + pills + '</p>\n'
-        '          <p class="tile-price"><b>' + fmt_price(low) + '</b> <span class="tile-cur">ج.م</span></p>\n'
-        '          <span class="tile-cta">اختار الوزن</span>\n'
+        '          <p class="tile-price"' + unit + '><b>' + fmt_price(low) + '</b> <span class="tile-cur">ج.م</span></p>'
+    )
+
+
+def qty_box():
+    """Juice cards pick a bottle count instead of a weight."""
+    return (
+        '<div class="tile-qty" role="group" aria-label="الكمية">\n'
+        '            <button type="button" class="qty-btn" data-step="-1" aria-label="قلّل الكمية" aria-disabled="true">&minus;</button>\n'
+        '            <span class="qty-num" aria-live="polite">1</span>\n'
+        '            <button type="button" class="qty-btn" data-step="1" aria-label="زوّد الكمية">+</button>\n'
+        '          </div>'
+    )
+
+
+def card_body(p, actions):
+    return (
+        '        <div class="tile-body">\n' + card_info(p) + '\n'
+        '        </div>\n'
+        '        <div class="tile-actions">\n'
+        '          ' + actions + '\n'
         '        </div>'
     )
 
@@ -307,12 +326,19 @@ def card_body(p):
 def card(p):
     name = html.escape(p["name"])
     blurb = html.escape(p["blurb"], quote=True)
-    return f"""      <a class="card tile" href="p/{p['slug']}.html" data-name="{name}" data-cat="{p['cat']}" data-slug="{p['slug']}" data-keywords="{html.escape(p['keywords'], quote=True)}" data-blurb="{blurb}" aria-label="{name}">
+    href = "p/{0}.html".format(p["slug"])
+    if p.get("price"):
+        actions = qty_box()
+    else:
+        actions = '<a class="tile-cta" href="' + href + '">اختار الوزن</a>'
+    return f"""      <div class="card tile" data-name="{name}" data-cat="{p['cat']}" data-slug="{p['slug']}" data-keywords="{html.escape(p['keywords'], quote=True)}" data-blurb="{blurb}">
+        <a class="tile-link" href="{href}" aria-label="{name}">
         <div class="card-media">
           <img src="{p['img']}" alt="{name}" loading="lazy" {img_dims(p)}>
         </div>
-{card_body(p)}
-      </a>"""
+{card_body(p, actions)}
+        </a>
+      </div>"""
 
 
 TEMPLATE = """<!doctype html>
@@ -329,7 +355,7 @@ TEMPLATE = """<!doctype html>
 <meta property="og:image" content="img/mango.jpg">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%2322361b'/%3E%3Ctext x='32' y='45' font-family='Georgia,serif' font-size='38' font-weight='bold' fill='%23c9a24a' text-anchor='middle'%3EF%3C/text%3E%3C/svg%3E">
 <link rel="stylesheet" href="fonts/fonts.css">
-<link rel="stylesheet" href="styles.css?v=13">
+<link rel="stylesheet" href="styles.css?v=14">
 </head>
 <body>
 
@@ -470,7 +496,7 @@ TEMPLATE = """<!doctype html>
 </a>
 
 
-<script src="app.js?v=6"></script>
+<script src="app.js?v=7"></script>
 </body>
 </html>
 """
@@ -576,8 +602,9 @@ def product_page(p, base):
         related.append(
             '      <a class="card tile" href="{slug}.html">\n'
             '        <div class="card-media"><img src="../{img}" alt="{name}" loading="lazy" {dims}></div>\n'
-            '{body}\n'
-            '      </a>'.format(slug=other["slug"], img=other["img"], name=html.escape(other["name"]), dims=img_dims(other), body=card_body(other))
+            '        <div class="tile-body">\n{info}\n        </div>\n'
+            '        <div class="tile-actions"><span class="tile-cta">اختار الوزن</span></div>\n'
+            '      </a>'.format(slug=other["slug"], img=other["img"], name=html.escape(other["name"]), dims=img_dims(other), info=card_info(other))
         )
     related = "\n".join(related[:4])
 

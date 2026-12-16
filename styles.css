@@ -1183,3 +1183,54 @@ svg { fill: none; stroke: currentColor; stroke-width: 1.9; stroke-linecap: round
   .tile-weights span { font-size: 0.72rem; }
   .tile-cta { font-size: 0.84rem; padding: 9px 12px; }
 }
+
+/* ---------- juice cards pick a bottle count ---------- */
+.tile-link {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  color: inherit;
+  text-decoration: none;
+}
+
+.card.tile .tile-body { padding: 10px 12px 8px; }
+
+.tile-actions { padding: 0 12px 12px; }
+
+.tile-cta { text-decoration: none; }
+
+.tile-qty {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+  padding: 3px;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  background: var(--cream);
+}
+
+.qty-btn {
+  width: 30px;
+  height: 28px;
+  padding: 0;
+  border: 0;
+  border-radius: 999px;
+  background: var(--green-2);
+  color: var(--cream);
+  font-family: inherit;
+  font-size: 1.05rem;
+  font-weight: 700;
+  line-height: 1;
+  cursor: pointer;
+}
+
+.qty-btn[aria-disabled="true"] { opacity: 0.35; cursor: default; }
+
+.qty-num {
+  min-width: 1.5em;
+  text-align: center;
+  font-size: 0.95rem;
+  font-weight: 700;
+  color: var(--ink);
+}

@@ -80,6 +80,41 @@
     });
   }
 
+  /* ---------- juice cards: bottle count ---------- */
+
+  Array.prototype.forEach.call(document.querySelectorAll(".tile-qty"), function (box) {
+    var num = box.querySelector(".qty-num");
+    var minus = box.querySelector('[data-step="-1"]');
+    var card = box.closest(".card");
+    var priceEl = card ? card.querySelector(".tile-price") : null;
+    var unit = priceEl ? parseFloat(priceEl.getAttribute("data-unit") || "0") : 0;
+    var qty = 1;
+
+    var paint = function () {
+      num.textContent = qty;
+      if (minus) {
+        if (qty <= 1) minus.setAttribute("aria-disabled", "true");
+        else minus.removeAttribute("aria-disabled");
+      }
+      if (priceEl && unit) {
+        var total = Math.round(unit * qty * 100) / 100;
+        priceEl.querySelector("b").textContent = String(total);
+      }
+    };
+
+    box.addEventListener("click", function (e) {
+      var btn = e.target.closest(".qty-btn");
+      if (!btn) return;
+      e.preventDefault();
+      e.stopPropagation();
+      var step = parseInt(btn.getAttribute("data-step"), 10) || 0;
+      var next = Math.min(20, Math.max(1, qty + step));
+      if (next === qty) return;
+      qty = next;
+      paint();
+    });
+  });
+
   /* ---------- catalogue ---------- */
 
   var grid = document.getElementById("grid");
