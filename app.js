@@ -188,6 +188,8 @@
     if (pQty && pPrice && pCta) {
       var qNum = pQty.querySelector(".qty-num");
       var qMinus = pQty.querySelector('[data-step="-1"]');
+      var qWord = pQty.getAttribute("data-word") || "زجاجة";
+      var qSize = pQty.getAttribute("data-size") || "";
       var unit = parseFloat(pPrice.textContent) || 0;
       var wanted = parseInt((location.search.match(/[?&]qty=(\d+)/) || [])[1], 10);
       var count = wanted >= 1 && wanted <= 20 ? wanted : 1;
@@ -198,7 +200,7 @@
         pPrice.textContent = String(total);
         if (count <= 1) qMinus.setAttribute("aria-disabled", "true");
         else qMinus.removeAttribute("aria-disabled");
-        pCta.href = orderLink(pName, count > 1 ? count + " زجاجة" : "زجاجة", String(total));
+        pCta.href = orderLink(pName, (count > 1 ? count + " " + qWord : qWord) + (qSize ? " " + qSize : ""), String(total));
       };
 
       pQty.addEventListener("click", function (e) {

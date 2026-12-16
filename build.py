@@ -422,10 +422,13 @@ def card_info(p):
     )
 
 
-def qty_box(cls):
-    """Bottle count control: minus, the number, plus."""
+def qty_box(cls, word="زجاجة", size=""):
+    """Count control: minus, the number, plus. `word` is the unit, `size` an optional fixed size."""
+    attrs = ' data-word="' + html.escape(word) + '"'
+    if size:
+        attrs += ' data-size="' + html.escape(size) + '"'
     return (
-        '<div class="qty-box ' + cls + '" role="group" aria-label="الكمية">\n'
+        '<div class="qty-box ' + cls + '" role="group" aria-label="الكمية"' + attrs + '>\n'
         '            <button type="button" class="qty-btn" data-step="-1" aria-label="قلّل الكمية" aria-disabled="true">&minus;</button>\n'
         '            <span class="qty-num" aria-live="polite">1</span>\n'
         '            <button type="button" class="qty-btn" data-step="1" aria-label="زوّد الكمية">+</button>\n'
@@ -448,8 +451,7 @@ def card(p):
     blurb = html.escape(p["blurb"], quote=True)
     href = "p/{0}.html".format(p["slug"])
     if p.get("fixed"):
-        actions = ('<a class="tile-cta" href="https://wa.me/' + WA + '?text='
-                   + quote(fixed_order_text(p), safe="") + '">اطلب على واتساب</a>')
+        actions = '<a class="tile-cta" href="' + href + '">اختار الكمية</a>'
     elif p.get("price"):
         actions = '<a class="tile-cta" href="' + href + '">اختار الكمية</a>'
     else:
@@ -622,7 +624,7 @@ TEMPLATE = """<!doctype html>
 </a>
 
 
-<script src="app.js?v=9"></script>
+<script src="app.js?v=10"></script>
 </body>
 </html>
 """
@@ -703,11 +705,9 @@ def product_page(p, base):
         crumb_cat = CATS.get(p["cat"], "الفواكه")
         eyebrow = "فريشلي سلكت &middot; بوكس جاهز"
         options_block = (
-            '<p class="p-note">البوكس بحجم واحد بس، والسعر ثابت.</p>\n'
-            '      <p class="p-label">الحجم</p>\n'
-            '      <div class="p-weights" role="group" aria-label="الحجم">\n'
-            '        <span class="wchip is-on" data-weight="' + html.escape(label) + '" data-price="' + fmt_price(val) + '">' + html.escape(label) + '<span class="wchip-price">&middot; ' + fmt_price(val) + ' ج.م</span></span>\n'
-            '      </div>'
+            '<p class="p-note">البوكس ' + html.escape(label) + ' بسعر واحد، والسعر بيتغيّر مع عدد البوكسات.</p>\n'
+            '      <p class="p-label">الكمية</p>\n'
+            '      ' + qty_box("p-qty", word="بوكس", size=label)
         )
         cta = "https://wa.me/{0}?text={1}".format(WA, quote(fixed_order_text(p), safe=""))
         trust1 = "بوكس " + label
@@ -755,8 +755,9 @@ def product_page(p, base):
             '      <a class="card tile" href="{slug}.html">\n'
             '        <div class="card-media"><img src="../{img}" alt="{name}" loading="lazy" {dims}></div>\n'
             '        <div class="tile-body">\n{info}\n        </div>\n'
-            '        <div class="tile-actions"><span class="tile-cta">اختار الوزن</span></div>\n'
-            '      </a>'.format(slug=other["slug"], img=other["img"], name=html.escape(other["name"]), dims=img_dims(other), info=card_info(other))
+            '        <div class="tile-actions"><span class="tile-cta">{cta_label}</span></div>\n'
+            '      </a>'.format(slug=other["slug"], img=other["img"], name=html.escape(other["name"]), dims=img_dims(other), info=card_info(other),
+                                cta_label="اختار الكمية" if (other.get("price") or other.get("fixed")) else "اختار الوزن")
         )
     related = "\n".join(related[:4])
 
