@@ -370,7 +370,7 @@ def product_page(p, base):
     return page
 
 
-IMG_V = "2"
+IMG_V = "3"
 
 
 def bump_img(s):
