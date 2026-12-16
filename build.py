@@ -137,6 +137,15 @@ PRODUCTS = [
         keywords="عصير فراولة لبن حليب juice strawberry milk عصائر مشروب",
         price=129,
     ),
+    dict(
+        slug="juice-kiwi",
+        name="عصير كيوي فريش",
+        blurb="حبات الكيوي الطازجة بمذاقها الاستوائي المنعش وفوائدها العالية، محضر فريش لانتعاش فوري.",
+        img="img/juice-kiwi.jpg",
+        cat="juice",
+        keywords="عصير كيوي juice kiwi عصائر مشروب",
+        price=195,
+    ),
 ]
 
 
@@ -439,7 +448,7 @@ def product_page(p, base):
     return page
 
 
-IMG_V = "4"
+IMG_V = "5"
 
 
 def bump_img(s):
