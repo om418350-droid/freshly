@@ -365,7 +365,7 @@ PRODUCT_MAIN = """<main>
       </div>
 
       <div class="trust">
-        <div>&#10003; مقطّعة طازة ومتغلّفة في علبة جاهزة</div>
+        <div>&#10003; {trust1}</div>
         <div>&#10003; توصيل مجاني فوق ١٠٠٠ ج.م</div>
         <div>&#10003; الدفع كاش عند الاستلام</div>
       </div>
@@ -397,6 +397,7 @@ def product_page(p, base):
         eyebrow = "فريشلي سلكت"
         options_block = '<p class="p-note">سعر الزجاجة.</p>'
         cta = "https://wa.me/{0}?text={1}".format(WA, quote(order_text(p, p200), safe=""))
+        trust1 = "فريش في زجاجة"
     else:
         p200, p500 = p["prices"]
         p200s, p500s = fmt_price(p200), fmt_price(p500)
@@ -411,6 +412,7 @@ def product_page(p, base):
             '      </div>'
         )
         cta = "https://wa.me/" + WA
+        trust1 = "مقطّعة طازة ومتغلّفة في علبة جاهزة"
     related = []
     for other in PRODUCTS:
         if other["slug"] == p["slug"]:
@@ -426,7 +428,7 @@ def product_page(p, base):
     main_html = PRODUCT_MAIN.format(
         name=name, blurb=blurb, img=p["img"], p200=fmt_price(p200), p500=fmt_price(p500),
         wa=WA, related=related, crumb_cat=crumb_cat, eyebrow=eyebrow,
-        options_block=options_block, cta=cta, dims=img_dims(p),
+        options_block=options_block, cta=cta, dims=img_dims(p), trust1=trust1,
     )
 
     page = re.sub(r"<main>.*?</main>", lambda m: main_html, base, flags=re.S)
