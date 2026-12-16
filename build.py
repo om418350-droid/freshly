@@ -149,11 +149,20 @@ PRODUCTS = [
     dict(
         slug="juice-karkade",
         name="عصير كركديه فريش",
-        blurb="",
+        blurb="أوراق الكركديه الأسواني الفاخرة محضرة طازجة بمذاق متوازن بين المزازة الطبيعية والحلاوة المظبوطة، ولون ياقوتي غني يروي العطش وينعش الحواس.",
         img="img/juice-karkade.jpg",
         cat="juice",
         keywords="عصير كركديه كركدية juice karkade hibiscus عصائر مشروب",
         price=85,
+    ),
+    dict(
+        slug="juice-avocado-honey",
+        name="عصير أفوكادو بالعسل",
+        blurb="أفوكادو طازج بقوام كريمي فاخر محلى بعسل النحل الطبيعي، مشروب الطاقة والرفاهية الأول.",
+        img="img/juice-avocado-honey.jpg",
+        cat="juice",
+        keywords="عصير افوكادو أفوكادو عسل juice avocado honey عصائر مشروب",
+        price=285,
     ),
 ]
 
@@ -460,7 +469,7 @@ def product_page(p, base):
     return page
 
 
-IMG_V = "6"
+IMG_V = "7"
 
 
 def bump_img(s):
