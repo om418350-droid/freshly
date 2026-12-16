@@ -305,7 +305,7 @@ TEMPLATE = """<!doctype html>
 <meta property="og:image" content="img/mango.jpg">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%2322361b'/%3E%3Ctext x='32' y='45' font-family='Georgia,serif' font-size='38' font-weight='bold' fill='%23c9a24a' text-anchor='middle'%3EF%3C/text%3E%3C/svg%3E">
 <link rel="stylesheet" href="fonts/fonts.css">
-<link rel="stylesheet" href="styles.css?v=8">
+<link rel="stylesheet" href="styles.css?v=9">
 </head>
 <body>
 
@@ -366,7 +366,6 @@ TEMPLATE = """<!doctype html>
 <main>
   <section class="hero">
     <div class="hero-text">
-      <p class="eyebrow">فريشلي &middot; ببساطة طبيعي !!</p>
       <h1>فواكه طازة، مقطّعة، وجاهزة للأكل</h1>
       <p class="hero-sub">تختار الفاكهة والوزن، وتبعتلنا الرسالة على واتساب. بنغلّفها لك في علبة جاهزة، وتدفع كاش عند الاستلام.</p>
       <div class="hero-cta">
@@ -377,6 +376,7 @@ TEMPLATE = """<!doctype html>
     </div>
     <div class="hero-media hero-logo">
       <span class="hero-wordmark">Freshly</span>
+      <span class="hero-tagline">ببساطة طبيعي</span>
     </div>
   </section>
 
