@@ -183,6 +183,16 @@ PRODUCTS = [
         square=True,
     ),
     dict(
+        slug="owais-box",
+        name="بوكس العويس الفاخر (مانجو عويس + جوافه - 800 جرام)",
+        blurb="أفخم ثنائي صيفي؛ شرائح مانجو العويس الفاخرة مع مكعبات الجوافه لعشاق الجودة العالية.",
+        img="img/owais-box.jpg",
+        cat="mixed",
+        keywords="بوكس عويس مانجو جوافة فواكه fruit box mango guava premium",
+        fixed=("800 جرام", 299),
+        square=True,
+    ),
+    dict(
         slug="juice-lemon-mint",
         name="عصير ليمون بالنعناع",
         blurb="مزيج الانتعاش المثالي من الليمون الطازج مع أوراق النعناع الأخضر الفريش، يروي عطشك ويعدل مزاجك.",
