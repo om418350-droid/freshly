@@ -264,6 +264,26 @@ PRODUCTS = [
         keywords="لب سوري لب sunflower seeds مكسرات محمص",
         weights=(("125 جرام", 85), ("250 جرام", 165)),
     ),
+    dict(
+        slug="royal-box",
+        name="بوكس المكسرات الملكي (5 أقسام)",
+        blurb="بوكس الضيافة والهدايا الفاخر يضم 5 أصناف منتقاة بعناية ومحمصة بدرجة مثالية (كاجو جامبو، فستق حلبي، لوز أمريكي، عين جمل قلب، وبندق محمص)، قرمشة مثالية وطعم غني يليق بمناسباتك وضيوفك.",
+        img="img/royal-box.jpg",
+        cat="nuts",
+        keywords="بوكس مكسرات ملكي ضيافة هدايا هدية royal box gift nuts",
+        weights=(("500 جرام", 949), ("1 كيلو", 1879)),
+        square=True,
+    ),
+    dict(
+        slug="snack-box",
+        name="بوكس التسالي الفاخر (4 أقسام)",
+        blurb="تشكيلة مقرمشة وطازجة تجمع 4 من أفضل أنواع التسالي في بوكس واحد مقسم بعناية (لب أبيض سوبر، لب سوبر، لب سوري محمص، وفول سوداني مقشر)، محمصة يومياً لتكمل سهراتك ولمّة العيلة والأصحاب.",
+        img="img/snack-box.jpg",
+        cat="nuts",
+        keywords="بوكس تسالي مكسرات ضيافة هدايا لب فول سوداني snack box gift",
+        weights=(("500 جرام", 355), ("1 كيلو", 695)),
+        square=True,
+    ),
 ]
 
 
@@ -274,8 +294,8 @@ def fmt_price(value):
 
 
 def img_dims(p):
-    """Bottles are square shots; fruit tubs are 4:3."""
-    if p.get("price"):
+    """Bottles and the gift boxes are square shots; fruit tubs are 4:3."""
+    if p.get("price") or p.get("square"):
         return 'width="1100" height="1100"'
     return 'width="1100" height="825"'
 
@@ -583,7 +603,8 @@ def product_page(p, base):
             '\n      </div>'
         )
         cta = "https://wa.me/" + WA
-        trust1 = "عبوة 125 جرام وعبوة 250 جرام"
+        unit_word = "بوكس" if "بوكس" in p["name"] else "عبوة"
+        trust1 = "{0} {1} و{0} {2}".format(unit_word, weights[0][0], weights[-1][0])
     else:
         p200, p500 = p["prices"]
         p200s, p500s = fmt_price(p200), fmt_price(p500)
@@ -638,7 +659,7 @@ def product_page(p, base):
     return page
 
 
-IMG_V = "11"
+IMG_V = "12"
 
 
 def bump_img(s):
