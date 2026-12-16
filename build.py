@@ -200,6 +200,15 @@ PRODUCTS = [
         keywords="عصير سوبيا جوز الهند juice sobia coconut عصائر مشروب",
         price=95,
     ),
+    dict(
+        slug="juice-plum",
+        name="عصير برقوق فريش",
+        blurb="برقوق أحمر طازج بمذاقه المميز الذي يجمع بين الحلاوة واللوذعة الطبيعية المنعشة، محضر فريش بدون أي إضافات.",
+        img="img/juice-plum.jpg",
+        cat="juice",
+        keywords="عصير برقوق juice plum عصائر مشروب",
+        price=119,
+    ),
 ]
 
 
@@ -505,7 +514,7 @@ def product_page(p, base):
     return page
 
 
-IMG_V = "10"
+IMG_V = "11"
 
 
 def bump_img(s):
