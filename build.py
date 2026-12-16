@@ -370,14 +370,23 @@ def product_page(p, base):
     return page
 
 
+IMG_V = "2"
+
+
+def bump_img(s):
+    """Append a cache-busting version to every local photo reference."""
+    return re.sub(r'img/([A-Za-z0-9_\-]+\.jpg)(?!\?)', r'img/\1?v=' + IMG_V, s)
+
+
 def main():
     cards = "\n".join(card(p) for p in PRODUCTS)
     out = TEMPLATE.replace("{cards}", cards).replace("{WA_DISPLAY}", WA_DISPLAY).replace("{WA}", WA)
+    out = bump_img(out)
     with open("index.html", "w", encoding="utf-8") as f:
         f.write(out)
     os.makedirs("p", exist_ok=True)
     for p in PRODUCTS:
-        page = product_page(p, out)
+        page = bump_img(product_page(p, out))
         with open(os.path.join("p", p["slug"] + ".html"), "w", encoding="utf-8") as f:
             f.write(page)
     print("wrote index.html", len(out), "bytes;", len(PRODUCTS), "products +", len(PRODUCTS), "product pages")
