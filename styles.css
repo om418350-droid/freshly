@@ -1042,3 +1042,28 @@ svg { fill: none; stroke: currentColor; stroke-width: 1.9; stroke-linecap: round
 /* tile cards are .card.tile { display:block } later in this file, which overrode
    .card[hidden] and kept filtered-out cards visible; restore hiding here */
 .card.tile[hidden] { display: none; }
+
+/* ---------- hero brand plate (no product photo) ---------- */
+.hero-logo {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  aspect-ratio: 4 / 3;
+  border-radius: var(--radius);
+  background: var(--green);
+  box-shadow: var(--shadow);
+  padding: 28px;
+}
+.hero-wordmark {
+  font-family: var(--script);
+  font-weight: 400;
+  font-size: clamp(3.4rem, 10vw, 6.6rem);
+  line-height: 1;
+  color: var(--gold);
+  text-align: center;
+  letter-spacing: 0.01em;
+}
+@media (min-width: 900px) {
+  .hero-logo { aspect-ratio: 4 / 3.2; max-height: 500px; }
+  .hero-wordmark { font-size: clamp(5rem, 7vw, 7.2rem); }
+}

@@ -305,7 +305,7 @@ TEMPLATE = """<!doctype html>
 <meta property="og:image" content="img/mango.jpg">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%2322361b'/%3E%3Ctext x='32' y='45' font-family='Georgia,serif' font-size='38' font-weight='bold' fill='%23c9a24a' text-anchor='middle'%3EF%3C/text%3E%3C/svg%3E">
 <link rel="stylesheet" href="fonts/fonts.css">
-<link rel="stylesheet" href="styles.css?v=7">
+<link rel="stylesheet" href="styles.css?v=8">
 </head>
 <body>
 
@@ -375,8 +375,8 @@ TEMPLATE = """<!doctype html>
       </div>
       <p class="hero-note"><span id="hero-count">{n_products}</span> أصناف متاحة دلوقتي</p>
     </div>
-    <div class="hero-media">
-      <img src="img/mango.jpg" alt="علبة مانجو مقطعة من فريشلي" width="1100" height="825">
+    <div class="hero-media hero-logo">
+      <span class="hero-wordmark">Freshly</span>
     </div>
   </section>
 
