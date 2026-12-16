@@ -1038,3 +1038,7 @@ svg { fill: none; stroke: currentColor; stroke-width: 1.9; stroke-linecap: round
   .p-name { font-size: 2.1rem; }
   .related { padding: 0 24px; }
 }
+
+/* tile cards are .card.tile { display:block } later in this file, which overrode
+   .card[hidden] and kept filtered-out cards visible; restore hiding here */
+.card.tile[hidden] { display: none; }

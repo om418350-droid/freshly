@@ -13,6 +13,7 @@ CATS = {
     "tropical": "فواكه استوائية",
     "mixed": "فواكه متنوعة",
     "juice": "عصائر",
+    "nuts": "مكسرات",
 }
 
 # label, price (EGP)
@@ -209,6 +210,33 @@ PRODUCTS = [
         keywords="عصير برقوق juice plum عصائر مشروب",
         price=119,
     ),
+    dict(
+        slug="cashew",
+        name="كاجو جامبو محمص",
+        blurb="حبات الكاجو الفاخرة كبيرة الحجم، محمصة بعناية لتمنحك قرمشة مثالية ومذاقاً غنياً يذوب في الفم، سناك صحي ولذيذ في كل وقت.",
+        img="img/cashew.jpg",
+        cat="nuts",
+        keywords="كاجو كاجو جامبو cashew cashews nuts مكسرات محمص",
+        weights=(("125 جرام", 289), ("250 جرام", 569)),
+    ),
+    dict(
+        slug="pistachio",
+        name="فستق فريشلي فاخر",
+        blurb="فستق منتقى بعناية بقرمشة مميزة ونكهة أصلية غنية، محمص بدرجة مثالية ليكون رفيقك المفضل مع القهوة أو للضيافة.",
+        img="img/pistachio.jpg",
+        cat="nuts",
+        keywords="فستق pistachio pistachios nuts مكسرات محمص",
+        weights=(("125 جرام", 289), ("250 جرام", 569)),
+    ),
+    dict(
+        slug="walnut",
+        name="عين جمل فريشلي",
+        blurb="عين الجمل الطازجة بقوامها المقرمش ومذاقها الغني بأوميجا 3، مثالية للأكل مباشرة أو للإضافة على الحلويات والسلطات.",
+        img="img/walnut.jpg",
+        cat="nuts",
+        keywords="عين جمل جوز عين الجمل walnut walnuts nuts مكسرات",
+        weights=(("125 جرام", 215), ("250 جرام", 419)),
+    ),
 ]
 
 
@@ -250,7 +278,7 @@ TEMPLATE = """<!doctype html>
 <meta property="og:image" content="img/mango.jpg">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%2322361b'/%3E%3Ctext x='32' y='45' font-family='Georgia,serif' font-size='38' font-weight='bold' fill='%23c9a24a' text-anchor='middle'%3EF%3C/text%3E%3C/svg%3E">
 <link rel="stylesheet" href="fonts/fonts.css">
-<link rel="stylesheet" href="styles.css?v=6">
+<link rel="stylesheet" href="styles.css?v=7">
 </head>
 <body>
 
@@ -271,6 +299,7 @@ TEMPLATE = """<!doctype html>
       <a href="#products" data-cat-link="tropical">فواكه استوائية</a>
       <a href="#products" data-cat-link="mixed">فواكه متنوعة</a>
       <a href="#products" data-cat-link="juice">عصائر</a>
+      <a href="#products" data-cat-link="nuts">مكسرات</a>
       <a href="#why">ليه فريشلي</a>
     </nav>
     <div class="head-icons">
@@ -299,6 +328,7 @@ TEMPLATE = """<!doctype html>
     <a href="#products" data-cat-link="tropical" data-close>فواكه استوائية</a>
     <a href="#products" data-cat-link="mixed" data-close>فواكه متنوعة</a>
     <a href="#products" data-cat-link="juice" data-close>عصائر</a>
+    <a href="#products" data-cat-link="nuts" data-close>مكسرات</a>
     <a href="#why" data-close>ليه فريشلي</a>
     <a href="#how" data-close>إزاي تطلب</a>
   </nav>
@@ -335,6 +365,7 @@ TEMPLATE = """<!doctype html>
         <button type="button" class="fchip" data-cat="tropical" aria-pressed="false">فواكه استوائية</button>
         <button type="button" class="fchip" data-cat="mixed" aria-pressed="false">فواكه متنوعة</button>
         <button type="button" class="fchip" data-cat="juice" aria-pressed="false">عصائر</button>
+        <button type="button" class="fchip" data-cat="nuts" aria-pressed="false">مكسرات</button>
       </div>
     </div>
   </section>
@@ -454,6 +485,7 @@ def product_page(p, base):
     name = html.escape(p["name"])
     blurb = html.escape(p["blurb"])
     single = bool(p.get("price"))
+    weights = p.get("weights")
     if single:
         p200 = p500 = fmt_price(p["price"])
         crumb_cat = CATS["juice"]
@@ -461,6 +493,26 @@ def product_page(p, base):
         options_block = '<p class="p-note">سعر الزجاجة.</p>'
         cta = "https://wa.me/{0}?text={1}".format(WA, quote(order_text(p, p200), safe=""))
         trust1 = "فريش في زجاجة"
+    elif weights:
+        p200 = weights[0][1]
+        p500 = weights[-1][1]
+        crumb_cat = CATS.get(p["cat"], "الفواكه")
+        eyebrow = "فريشلي سلكت &middot; محمّص بعناية"
+        chips = []
+        for i, (label, val) in enumerate(weights):
+            chips.append(
+                '        <button type="button" class="wchip{on}" data-weight="{label}" data-price="{price}" aria-pressed="{pressed}">{label}<span class="wchip-price">&middot; {price} ج.م</span></button>'.format(
+                    on=" is-on" if i == 0 else "", label=html.escape(label), price=fmt_price(val),
+                    pressed="true" if i == 0 else "false"))
+        options_block = (
+            '<p class="p-note">السعر بيتغيّر أول ما تختار العبوة.</p>\n'
+            '      <p class="p-label">العبوة</p>\n'
+            '      <div class="p-weights" role="group" aria-label="اختار العبوة">\n'
+            + "\n".join(chips) +
+            '\n      </div>'
+        )
+        cta = "https://wa.me/" + WA
+        trust1 = "عبوة 125 جرام وعبوة 250 جرام"
     else:
         p200, p500 = p["prices"]
         p200s, p500s = fmt_price(p200), fmt_price(p500)

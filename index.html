@@ -12,7 +12,7 @@
 <meta property="og:image" content="img/mango.jpg?v=11">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%2322361b'/%3E%3Ctext x='32' y='45' font-family='Georgia,serif' font-size='38' font-weight='bold' fill='%23c9a24a' text-anchor='middle'%3EF%3C/text%3E%3C/svg%3E">
 <link rel="stylesheet" href="fonts/fonts.css">
-<link rel="stylesheet" href="styles.css?v=6">
+<link rel="stylesheet" href="styles.css?v=7">
 </head>
 <body>
 
@@ -33,6 +33,7 @@
       <a href="#products" data-cat-link="tropical">فواكه استوائية</a>
       <a href="#products" data-cat-link="mixed">فواكه متنوعة</a>
       <a href="#products" data-cat-link="juice">عصائر</a>
+      <a href="#products" data-cat-link="nuts">مكسرات</a>
       <a href="#why">ليه فريشلي</a>
     </nav>
     <div class="head-icons">
@@ -61,6 +62,7 @@
     <a href="#products" data-cat-link="tropical" data-close>فواكه استوائية</a>
     <a href="#products" data-cat-link="mixed" data-close>فواكه متنوعة</a>
     <a href="#products" data-cat-link="juice" data-close>عصائر</a>
+    <a href="#products" data-cat-link="nuts" data-close>مكسرات</a>
     <a href="#why" data-close>ليه فريشلي</a>
     <a href="#how" data-close>إزاي تطلب</a>
   </nav>
@@ -78,7 +80,7 @@
         <a class="btn btn-primary" href="https://wa.me/201145252692" target="_blank" rel="noopener">اطلب على واتساب</a>
         <a class="btn btn-ghost" href="#products">شوف الفواكه</a>
       </div>
-      <p class="hero-note"><span id="hero-count">21</span> أصناف متاحة دلوقتي</p>
+      <p class="hero-note"><span id="hero-count">24</span> أصناف متاحة دلوقتي</p>
     </div>
     <div class="hero-media">
       <img src="img/mango.jpg?v=11" alt="علبة مانجو مقطعة من فريشلي" width="1100" height="825">
@@ -97,6 +99,7 @@
         <button type="button" class="fchip" data-cat="tropical" aria-pressed="false">فواكه استوائية</button>
         <button type="button" class="fchip" data-cat="mixed" aria-pressed="false">فواكه متنوعة</button>
         <button type="button" class="fchip" data-cat="juice" aria-pressed="false">عصائر</button>
+        <button type="button" class="fchip" data-cat="nuts" aria-pressed="false">مكسرات</button>
       </div>
     </div>
   </section>
@@ -104,7 +107,7 @@
   <section class="products" id="products">
     <div class="section-head">
       <h2>الأصناف</h2>
-      <p class="count" id="count">21 أصناف</p>
+      <p class="count" id="count">24 أصناف</p>
     </div>
     <div class="grid" id="grid">
       <a class="card tile" href="p/harnkash.html" data-name="حرنكش ذهبي طازج" data-cat="mixed" data-slug="harnkash" data-keywords="حرنكش harankash harankash goldenberry golden berry physalis" data-blurb="حبات حرنكش طازجة بلونها الذهبي المميز، بتجمع بين الحلاوة واللزعة المنعشة اللي بتخليها أمتع سناك شتوي خفيف ومليان فيتامينات." aria-label="حرنكش ذهبي طازج">
@@ -232,6 +235,24 @@
           <img src="img/juice-plum.jpg?v=11" alt="عصير برقوق فريش" loading="lazy" width="1100" height="1100">
         </div>
         <h3 class="tile-name">عصير برقوق فريش</h3>
+      </a>
+      <a class="card tile" href="p/cashew.html" data-name="كاجو جامبو محمص" data-cat="nuts" data-slug="cashew" data-keywords="كاجو كاجو جامبو cashew cashews nuts مكسرات محمص" data-blurb="حبات الكاجو الفاخرة كبيرة الحجم، محمصة بعناية لتمنحك قرمشة مثالية ومذاقاً غنياً يذوب في الفم، سناك صحي ولذيذ في كل وقت." aria-label="كاجو جامبو محمص">
+        <div class="card-media">
+          <img src="img/cashew.jpg?v=11" alt="كاجو جامبو محمص" loading="lazy" width="1100" height="825">
+        </div>
+        <h3 class="tile-name">كاجو جامبو محمص</h3>
+      </a>
+      <a class="card tile" href="p/pistachio.html" data-name="فستق فريشلي فاخر" data-cat="nuts" data-slug="pistachio" data-keywords="فستق pistachio pistachios nuts مكسرات محمص" data-blurb="فستق منتقى بعناية بقرمشة مميزة ونكهة أصلية غنية، محمص بدرجة مثالية ليكون رفيقك المفضل مع القهوة أو للضيافة." aria-label="فستق فريشلي فاخر">
+        <div class="card-media">
+          <img src="img/pistachio.jpg?v=11" alt="فستق فريشلي فاخر" loading="lazy" width="1100" height="825">
+        </div>
+        <h3 class="tile-name">فستق فريشلي فاخر</h3>
+      </a>
+      <a class="card tile" href="p/walnut.html" data-name="عين جمل فريشلي" data-cat="nuts" data-slug="walnut" data-keywords="عين جمل جوز عين الجمل walnut walnuts nuts مكسرات" data-blurb="عين الجمل الطازجة بقوامها المقرمش ومذاقها الغني بأوميجا 3، مثالية للأكل مباشرة أو للإضافة على الحلويات والسلطات." aria-label="عين جمل فريشلي">
+        <div class="card-media">
+          <img src="img/walnut.jpg?v=11" alt="عين جمل فريشلي" loading="lazy" width="1100" height="825">
+        </div>
+        <h3 class="tile-name">عين جمل فريشلي</h3>
       </a>
     </div>
     <div class="empty" id="empty" hidden>
