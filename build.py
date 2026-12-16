@@ -182,6 +182,15 @@ PRODUCTS = [
         keywords="عصير فراولة نعناع juice strawberry mint عصائر مشروب",
         price=119,
     ),
+    dict(
+        slug="juice-cantaloupe",
+        name="عصير كنتالوب فريش",
+        blurb="كنتالوب طازج منتقى بعناية ومعصور فريش بقوام ناعم وحلاوة طبيعية خفيفة ومنعشة.",
+        img="img/juice-cantaloupe.jpg",
+        cat="juice",
+        keywords="عصير كنتالوب كنتالوپ juice cantaloupe melon عصائر مشروب",
+        price=95,
+    ),
 ]
 
 
@@ -487,7 +496,7 @@ def product_page(p, base):
     return page
 
 
-IMG_V = "8"
+IMG_V = "9"
 
 
 def bump_img(s):
