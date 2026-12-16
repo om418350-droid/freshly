@@ -133,6 +133,16 @@ PRODUCTS = [
         square=True,
     ),
     dict(
+        slug="royal-mood-box",
+        name="بوكس المزاج الملكي (مانجو + رمان - 800 جرام)",
+        blurb="الخلطة المفضلة لعشاق الطعم القوي؛ قطع المانجو الغنية مع حبات الرمان الطازجة في تجربة طعم لا تُنسى.",
+        img="img/royal-mood-box.jpg",
+        cat="mixed",
+        keywords="بوكس مزاج ملكي مانجو رمان فواكه fruit box mango pomegranate gift",
+        fixed=("800 جرام", 269),
+        square=True,
+    ),
+    dict(
         slug="juice-lemon-mint",
         name="عصير ليمون بالنعناع",
         blurb="مزيج الانتعاش المثالي من الليمون الطازج مع أوراق النعناع الأخضر الفريش، يروي عطشك ويعدل مزاجك.",
