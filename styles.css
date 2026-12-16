@@ -1251,11 +1251,3 @@ svg { fill: none; stroke: currentColor; stroke-width: 1.9; stroke-linecap: round
 .p-qty .qty-btn { width: 34px; height: 32px; }
 .p-qty .qty-num { font-size: 1.05rem; }
 
-/* ---------- category chips: wrap on phones so every category is visible ---------- */
-@media (max-width: 599px) {
-  .filter-chips {
-    flex-wrap: wrap;
-    overflow-x: visible;
-    row-gap: 8px;
-  }
-}

@@ -478,7 +478,7 @@ TEMPLATE = """<!doctype html>
 <meta property="og:image" content="img/mango.jpg">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%2322361b'/%3E%3Ctext x='32' y='45' font-family='Georgia,serif' font-size='38' font-weight='bold' fill='%23c9a24a' text-anchor='middle'%3EF%3C/text%3E%3C/svg%3E">
 <link rel="stylesheet" href="fonts/fonts.css">
-<link rel="stylesheet" href="styles.css?v=15">
+<link rel="stylesheet" href="styles.css?v=16">
 </head>
 <body>
 
@@ -553,12 +553,12 @@ TEMPLATE = """<!doctype html>
       </label>
       <div class="filter-chips" role="group" aria-label="فلتر الأقسام">
         <button type="button" class="fchip is-on" data-cat="all" aria-pressed="true">الكل</button>
+        <button type="button" class="fchip" data-cat="boxes" aria-pressed="false">البوكسات</button>
         <button type="button" class="fchip" data-cat="citrus" aria-pressed="false">حمضيات</button>
         <button type="button" class="fchip" data-cat="tropical" aria-pressed="false">فواكه استوائية</button>
         <button type="button" class="fchip" data-cat="mixed" aria-pressed="false">فواكه متنوعة</button>
         <button type="button" class="fchip" data-cat="juice" aria-pressed="false">عصائر</button>
         <button type="button" class="fchip" data-cat="nuts" aria-pressed="false">مكسرات</button>
-        <button type="button" class="fchip" data-cat="boxes" aria-pressed="false">البوكسات</button>
       </div>
     </div>
   </section>
