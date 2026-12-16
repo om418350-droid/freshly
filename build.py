@@ -478,7 +478,7 @@ TEMPLATE = """<!doctype html>
 <meta property="og:image" content="img/mango.jpg">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%2322361b'/%3E%3Ctext x='32' y='45' font-family='Georgia,serif' font-size='38' font-weight='bold' fill='%23c9a24a' text-anchor='middle'%3EF%3C/text%3E%3C/svg%3E">
 <link rel="stylesheet" href="fonts/fonts.css">
-<link rel="stylesheet" href="styles.css?v=16">
+<link rel="stylesheet" href="styles.css?v=17">
 </head>
 <body>
 
@@ -582,17 +582,17 @@ TEMPLATE = """<!doctype html>
     <h2>ليه فريشلي؟</h2>
     <div class="why-grid">
       <div class="why-item">
-        <span class="why-num">1</span>
+        <span class="why-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 20A7 7 0 0 1 9.8 6.1C15.5 5 17 4.5 19 2c1 2 2 4.2 2 8 0 5.5-4.8 10-10 10Z"/><path d="M2 21c0-3 1.9-5.4 5.1-6"/></svg></span>
         <h3>طازة ومقطّعة</h3>
         <p>فواكه بتتقطّع طازة ومتغلّفة في علبة جاهزة للأكل على طول.</p>
       </div>
       <div class="why-item">
-        <span class="why-num">2</span>
+        <span class="why-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.6 13.4 13.4 20.6a2 2 0 0 1-2.8 0L2 12V2h10l8.6 8.6a2 2 0 0 1 0 2.8Z"/><circle cx="7" cy="7" r="1.2"/></svg></span>
         <h3>الوزن والسعر واضح</h3>
         <p>الفواكه ليها وزنين: 200 جرام و500 جرام، والعصائر بزجاجة بسعر واحد. والسعر بيتغير قدامك أول ما تختار.</p>
       </div>
       <div class="why-item">
-        <span class="why-num">3</span>
+        <span class="why-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2 4 5v6c0 5 3.4 8.6 8 11 4.6-2.4 8-6 8-11V5l-8-3Z"/><path d="m8.5 12 2.5 2.5 4.5-5"/></svg></span>
         <h3>من غير حساب ولا دفع أونلاين</h3>
         <p>تطلب على واتساب في دقيقة، وتدفع كاش لما تستلم.</p>
       </div>
