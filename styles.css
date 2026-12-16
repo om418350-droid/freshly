@@ -1100,3 +1100,9 @@ svg { fill: none; stroke: currentColor; stroke-width: 1.9; stroke-linecap: round
 }
 .hero .hero-logo { width: min(100%, 560px); margin-inline: auto; }
 .hero .hero-note { margin: 0; }
+
+/* ---------- product titles use the hero face ---------- */
+.tile-name,
+.p-name {
+  font-family: "El Messiri", var(--serif);
+}
