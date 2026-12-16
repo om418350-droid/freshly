@@ -80,41 +80,6 @@
     });
   }
 
-  /* ---------- juice cards: bottle count ---------- */
-
-  Array.prototype.forEach.call(document.querySelectorAll(".tile-qty"), function (box) {
-    var num = box.querySelector(".qty-num");
-    var minus = box.querySelector('[data-step="-1"]');
-    var card = box.closest(".card");
-    var priceEl = card ? card.querySelector(".tile-price") : null;
-    var unit = priceEl ? parseFloat(priceEl.getAttribute("data-unit") || "0") : 0;
-    var qty = 1;
-
-    var paint = function () {
-      num.textContent = qty;
-      if (minus) {
-        if (qty <= 1) minus.setAttribute("aria-disabled", "true");
-        else minus.removeAttribute("aria-disabled");
-      }
-      if (priceEl && unit) {
-        var total = Math.round(unit * qty * 100) / 100;
-        priceEl.querySelector("b").textContent = String(total);
-      }
-    };
-
-    box.addEventListener("click", function (e) {
-      var btn = e.target.closest(".qty-btn");
-      if (!btn) return;
-      e.preventDefault();
-      e.stopPropagation();
-      var step = parseInt(btn.getAttribute("data-step"), 10) || 0;
-      var next = Math.min(20, Math.max(1, qty + step));
-      if (next === qty) return;
-      qty = next;
-      paint();
-    });
-  });
-
   /* ---------- catalogue ---------- */
 
   var grid = document.getElementById("grid");
@@ -215,5 +180,37 @@
       });
     });
     if (pChips.length) selectChip(pChips[0]);
+
+    /* juice page: bottle count, carried in from the catalogue card */
+    var pQty = root.querySelector(".p-qty");
+    if (pQty && pPrice && pCta) {
+      var qNum = pQty.querySelector(".qty-num");
+      var qMinus = pQty.querySelector('[data-step="-1"]');
+      var unit = parseFloat(pPrice.textContent) || 0;
+      var wanted = parseInt((location.search.match(/[?&]qty=(\d+)/) || [])[1], 10);
+      var count = wanted >= 1 && wanted <= 20 ? wanted : 1;
+
+      var paintQty = function () {
+        var total = Math.round(unit * count * 100) / 100;
+        qNum.textContent = count;
+        pPrice.textContent = String(total);
+        if (count <= 1) qMinus.setAttribute("aria-disabled", "true");
+        else qMinus.removeAttribute("aria-disabled");
+        pCta.href = orderLink(pName, count > 1 ? count + " زجاجة" : "زجاجة", String(total));
+      };
+
+      pQty.addEventListener("click", function (e) {
+        var btn = e.target.closest(".qty-btn");
+        if (!btn) return;
+        e.preventDefault();
+        var step = parseInt(btn.getAttribute("data-step"), 10) || 0;
+        var next = Math.min(20, Math.max(1, count + step));
+        if (next === count) return;
+        count = next;
+        paintQty();
+      });
+
+      paintQty();
+    }
   }
 })();

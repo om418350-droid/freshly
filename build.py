@@ -302,10 +302,10 @@ def card_info(p):
     )
 
 
-def qty_box():
-    """Juice cards pick a bottle count instead of a weight."""
+def qty_box(cls):
+    """Bottle count control: minus, the number, plus."""
     return (
-        '<div class="tile-qty" role="group" aria-label="الكمية">\n'
+        '<div class="qty-box ' + cls + '" role="group" aria-label="الكمية">\n'
         '            <button type="button" class="qty-btn" data-step="-1" aria-label="قلّل الكمية" aria-disabled="true">&minus;</button>\n'
         '            <span class="qty-num" aria-live="polite">1</span>\n'
         '            <button type="button" class="qty-btn" data-step="1" aria-label="زوّد الكمية">+</button>\n'
@@ -328,7 +328,7 @@ def card(p):
     blurb = html.escape(p["blurb"], quote=True)
     href = "p/{0}.html".format(p["slug"])
     if p.get("price"):
-        actions = qty_box()
+        actions = '<a class="tile-cta" href="' + href + '">اختار الكمية</a>'
     else:
         actions = '<a class="tile-cta" href="' + href + '">اختار الوزن</a>'
     return f"""      <div class="card tile" data-name="{name}" data-cat="{p['cat']}" data-slug="{p['slug']}" data-keywords="{html.escape(p['keywords'], quote=True)}" data-blurb="{blurb}">
@@ -496,7 +496,7 @@ TEMPLATE = """<!doctype html>
 </a>
 
 
-<script src="app.js?v=7"></script>
+<script src="app.js?v=8"></script>
 </body>
 </html>
 """
@@ -557,7 +557,11 @@ def product_page(p, base):
         p200 = p500 = fmt_price(p["price"])
         crumb_cat = CATS["juice"]
         eyebrow = "فريشلي سلكت"
-        options_block = '<p class="p-note">سعر الزجاجة.</p>'
+        options_block = (
+            '<p class="p-note">السعر بيتغيّر مع عدد الزجاجات.</p>\n'
+            '      <p class="p-label">الكمية</p>\n'
+            '      ' + qty_box("p-qty")
+        )
         cta = "https://wa.me/{0}?text={1}".format(WA, quote(order_text(p, p200), safe=""))
         trust1 = "فريش في زجاجة"
     elif weights:
