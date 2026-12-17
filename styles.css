@@ -95,6 +95,7 @@ svg { fill: none; stroke: currentColor; stroke-width: 1.9; stroke-linecap: round
   padding: 10px 14px;
   display: flex;
   align-items: center;
+  justify-content: center;
   gap: 12px;
 }
 
@@ -180,6 +181,8 @@ svg { fill: none; stroke: currentColor; stroke-width: 1.9; stroke-linecap: round
 }
 
 .brand-name-sm { color: var(--green-2); font-size: 1.5rem; }
+.icon-btn-dark { color: var(--green-2); border-color: var(--line); }
+.icon-btn-dark:hover { background: rgba(34, 54, 27, 0.07); border-color: var(--green-2); color: var(--green-2); }
 
 .drawer-nav {
   display: flex;
@@ -1389,4 +1392,87 @@ a.icon-btn { text-decoration: none; }
   .p-actions { grid-template-columns: 1fr 220px; align-items: center; }
   .cart-line { grid-template-columns: 76px 1fr auto; padding: 14px; }
   .cl-media img { width: 76px; height: 76px; }
+}
+
+
+/* ---------- bottom tab bar ---------- */
+
+.tabbar {
+  position: fixed;
+  inset-inline: 0;
+  bottom: 0;
+  z-index: 50;
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  background: var(--paper);
+  border-top: 1px solid var(--line);
+  padding: 6px 4px calc(6px + env(safe-area-inset-bottom));
+  box-shadow: 0 -4px 18px rgba(28, 42, 22, 0.08);
+}
+
+.tab {
+  position: relative;
+  display: grid;
+  justify-items: center;
+  gap: 4px;
+  padding: 7px 2px 5px;
+  border: 0;
+  background: none;
+  color: var(--muted);
+  font-family: inherit;
+  font-size: 0.72rem;
+  line-height: 1;
+  text-decoration: none;
+  cursor: pointer;
+}
+
+.tab svg {
+  width: 22px;
+  height: 22px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.6;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.tab.is-on { color: var(--green); font-weight: 700; }
+
+.tab-count {
+  position: absolute;
+  top: 1px;
+  inset-inline-start: 50%;
+  margin-inline-start: 5px;
+  min-width: 17px;
+  height: 17px;
+  padding: 0 4px;
+  border-radius: 999px;
+  background: var(--gold);
+  color: var(--green);
+  font-size: 0.62rem;
+  font-weight: 700;
+  line-height: 17px;
+  text-align: center;
+}
+
+.tab-count[hidden] { display: none; }
+
+.site-foot { padding-bottom: calc(88px + env(safe-area-inset-bottom)); }
+
+.wa-float { bottom: calc(78px + env(safe-area-inset-bottom)); }
+
+@media (min-width: 760px) {
+  .tabbar {
+    inset-inline: auto;
+    left: 50%;
+    transform: translateX(-50%);
+    bottom: 14px;
+    width: 440px;
+    border: 1px solid var(--line);
+    border-radius: 22px;
+    padding: 6px;
+    box-shadow: var(--shadow);
+  }
+  .site-foot { padding-bottom: calc(112px + env(safe-area-inset-bottom)); }
+  .wa-float { bottom: 24px; }
 }

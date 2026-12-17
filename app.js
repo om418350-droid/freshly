@@ -80,6 +80,12 @@
     });
   }
 
+  if (location.hash === "#find" && searchEl) {
+    window.setTimeout(function () {
+      searchEl.focus({ preventScroll: true });
+    }, 300);
+  }
+
   /* ---------- catalogue ---------- */
 
   var grid = document.getElementById("grid");

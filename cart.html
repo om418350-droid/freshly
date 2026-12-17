@@ -12,7 +12,7 @@
 <meta property="og:image" content="img/mango.jpg?v=12">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%2322361b'/%3E%3Ctext x='32' y='45' font-family='Georgia,serif' font-size='38' font-weight='bold' fill='%23c9a24a' text-anchor='middle'%3EF%3C/text%3E%3C/svg%3E">
 <link rel="stylesheet" href="fonts/fonts.css">
-<link rel="stylesheet" href="styles.css?v=20">
+<link rel="stylesheet" href="styles.css?v=21">
 </head>
 <body>
 
@@ -20,34 +20,31 @@
 
 <header class="site-head" id="top">
   <div class="head-inner">
-    <button type="button" class="icon-btn burger" id="menu-open" aria-label="افتح القايمة" aria-controls="drawer" aria-expanded="false">
-      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6h18M3 12h18M3 18h18"/></svg>
-    </button>
     <a class="brand" href="index.html#top" aria-label="Freshly، الصفحة الرئيسية">
       <span class="brand-script">Freshly</span>
     </a>
-    <nav class="head-nav" aria-label="أقسام الموقع">
-      <a href="index.html#top" class="is-on">الرئيسية</a>
-      <a href="index.html#products" data-cat-link="all">الفواكه</a>
-      <a href="index.html#products" data-cat-link="citrus">حمضيات</a>
-      <a href="index.html#products" data-cat-link="tropical">فواكه استوائية</a>
-      <a href="index.html#products" data-cat-link="mixed">فواكه متنوعة</a>
-      <a href="index.html#products" data-cat-link="juice">عصائر</a>
-      <a href="index.html#products" data-cat-link="nuts">مكسرات</a>
-      <a href="index.html#products" data-cat-link="boxes">البوكسات</a>
-      <a href="index.html#why">ليه فريشلي</a>
-    </nav>
-    <div class="head-icons">
-      <button type="button" class="icon-btn" id="search-jump" aria-label="ابحث عن فاكهة">
-        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.6-3.6"/></svg>
-      </button>
-      <a class="icon-btn cart-btn" href="cart.html" aria-label="السلة">
-        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 7h12l-1.2 12.1a2 2 0 0 1-2 1.9H9.2a2 2 0 0 1-2-1.9L6 7Z"/><path d="M9 7V5.6a3 3 0 0 1 6 0V7"/></svg>
-        <span class="cart-count" id="cart-count" hidden>0</span>
-      </a>
-    </div>
   </div>
 </header>
+
+<nav class="tabbar" aria-label="تنقل">
+  <a class="tab" data-tab="home" href="index.html#top">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 10.6 12 3.4l9 7.2"/><path d="M5.6 9.4V20.6h12.8V9.4"/></svg>
+    <span>الرئيسية</span>
+  </a>
+  <button type="button" class="tab" data-tab="cats" id="menu-open" aria-controls="drawer" aria-expanded="false">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4h6.4v6.4H4zM13.6 4H20v6.4h-6.4zM4 13.6h6.4V20H4zM13.6 13.6H20V20h-6.4z"/></svg>
+    <span>الأقسام</span>
+  </button>
+  <a class="tab" data-tab="search" id="search-jump" href="index.html#find">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.6-3.6"/></svg>
+    <span>بحث</span>
+  </a>
+  <a class="tab is-on" data-tab="cart" href="cart.html">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 7h12l-1.2 12.1a2 2 0 0 1-2 1.9H9.2a2 2 0 0 1-2-1.9L6 7Z"/><path d="M9 7V5.6a3 3 0 0 1 6 0V7"/></svg>
+    <span>السلة</span>
+    <span class="tab-count" id="cart-count" hidden>0</span>
+  </a>
+</nav>
 
 <div class="scrim" id="scrim" hidden></div>
 <aside class="drawer" id="drawer" aria-label="قايمة الموقع" aria-hidden="true">
@@ -98,6 +95,6 @@
 </a>
 
 
-<script src="app.js?v=11"></script>
+<script src="app.js?v=12"></script>
 </body>
 </html>
