@@ -74,7 +74,7 @@
       ? Promise.all([
           document.fonts.load('400 4rem Lobster'),
           document.fonts.load('700 1rem "El Messiri"')
-        ]).then(function () { return document.fonts.ready; })
+        ])
       : Promise.resolve();
     fontsIn.then(begin).catch(begin);
     setTimeout(begin, 400);
