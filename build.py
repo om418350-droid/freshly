@@ -490,7 +490,7 @@ TEMPLATE = """<!doctype html>
 <div class="splash" id="splash" aria-hidden="true">
   <div class="splash-mark" id="splash-mark">
     <span class="splash-word">Freshly</span>
-    <span class="splash-tag">بساطة طبيعي !!</span>
+    <span class="splash-tag">ببساطة طبيعي !!</span>
   </div>
 </div>
 
