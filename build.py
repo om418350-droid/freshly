@@ -480,7 +480,7 @@ TEMPLATE = """<!doctype html>
 <meta property="og:image" content="img/mango.jpg">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%2322361b'/%3E%3Ctext x='32' y='45' font-family='Georgia,serif' font-size='38' font-weight='bold' fill='%23c9a24a' text-anchor='middle'%3EF%3C/text%3E%3C/svg%3E">
 <link rel="stylesheet" href="fonts/fonts.css">
-<link rel="stylesheet" href="styles.css?v=19">
+<link rel="stylesheet" href="styles.css?v=20">
 </head>
 <body>
 
@@ -509,6 +509,10 @@ TEMPLATE = """<!doctype html>
       <button type="button" class="icon-btn" id="search-jump" aria-label="ابحث عن فاكهة">
         <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.6-3.6"/></svg>
       </button>
+      <a class="icon-btn cart-btn" href="cart.html" aria-label="السلة">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 7h12l-1.2 12.1a2 2 0 0 1-2 1.9H9.2a2 2 0 0 1-2-1.9L6 7Z"/><path d="M9 7V5.6a3 3 0 0 1 6 0V7"/></svg>
+        <span class="cart-count" id="cart-count" hidden>0</span>
+      </a>
     </div>
   </div>
 </header>
@@ -616,8 +620,8 @@ TEMPLATE = """<!doctype html>
       </li>
       <li>
         <span class="step-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 11.5a8.4 8.4 0 0 1-8.5 8.4 8.9 8.9 0 0 1-3.9-.9L3 21l1.9-5.1a8.4 8.4 0 0 1-1-4A8.5 8.5 0 0 1 12.4 3 8.4 8.4 0 0 1 21 11.5Z"/></svg></span>
-        <h3>أكد الطلب على واتساب</h3>
-        <p>من جوه الصفحة دوس «اطلب على واتساب»، الرسالة بتتكتب لوحدها وفيها الصنف والكمية والسعر، وإحنا بنرد عليك ونأكد.</p>
+        <h3>أكد الطلب</h3>
+        <p>دوس «اطلب» من جوه الصفحة، أو ضيف أكتر من صنف للسلة وابعتهم في طلب واحد. الرسالة بتتكتب لوحدها وفيها الأصناف والكمية والسعر، وإحنا بنرد عليك ونأكد.</p>
       </li>
     </ol>
   </section>
@@ -631,12 +635,12 @@ TEMPLATE = """<!doctype html>
   <p class="foot-line foot-small">&copy; 2026 فريشلي</p>
 </footer>
 
-<a class="wa-float" href="https://wa.me/201145252692" target="_blank" rel="noopener" aria-label="اطلب على واتساب">
+<a class="wa-float" href="https://wa.me/201145252692" target="_blank" rel="noopener" aria-label="اطلب">
   <svg viewBox="0 0 32 32" aria-hidden="true"><path d="M16.04 4C9.9 4 4.92 8.98 4.92 15.12c0 1.96.51 3.87 1.49 5.56L4.8 28l7.49-1.97a11.1 11.1 0 0 0 3.75.65h.01c6.14 0 11.12-4.98 11.12-11.12C27.17 8.98 22.18 4 16.04 4Zm0 20.3h-.01a9.2 9.2 0 0 1-3.36-.63l-.24-.09-3.99 1.05 1.07-3.89-.16-.25a9.17 9.17 0 0 1-1.4-4.87c0-5.07 4.12-9.19 9.2-9.19a9.19 9.19 0 0 1 0 18.38Zm5.05-6.88c-.28-.14-1.64-.81-1.9-.9-.25-.09-.44-.14-.62.14-.18.28-.71.9-.87 1.08-.16.18-.32.2-.6.07-.28-.14-1.17-.43-2.23-1.38-.82-.73-1.38-1.64-1.54-1.92-.16-.28-.02-.43.12-.57.13-.13.28-.32.42-.49.14-.16.18-.28.28-.46.09-.18.05-.35-.02-.49-.07-.14-.62-1.5-.85-2.05-.22-.54-.45-.47-.62-.47h-.53c-.18 0-.48.07-.73.35-.25.28-.96.94-.96 2.29 0 1.35.98 2.65 1.12 2.83.14.18 1.93 2.95 4.68 4.13.65.28 1.16.45 1.56.58.66.21 1.25.18 1.72.11.53-.08 1.64-.67 1.87-1.32.23-.65.23-1.2.16-1.32-.07-.11-.25-.18-.53-.32Z"/></svg>
 </a>
 
 
-<script src="app.js?v=10"></script>
+<script src="app.js?v=11"></script>
 </body>
 </html>
 """
@@ -648,7 +652,7 @@ PRODUCT_MAIN = """<main>
     <a href="../index.html">الرئيسية</a><span class="sep2" aria-hidden="true">/</span><a href="../index.html#products">{crumb_cat}</a><span class="sep2" aria-hidden="true">/</span><span aria-current="page">{name}</span>
   </nav>
 
-  <section class="product" id="product" data-name="{name}">
+  <section class="product" id="product" data-name="{name}" data-slug="{slug}" data-img="{img}">
     <div class="p-media">
       <img src="../{img}" alt="{name}" {dims}>
     </div>
@@ -658,7 +662,10 @@ PRODUCT_MAIN = """<main>
       <p class="p-blurb">{blurb}</p>
       <p class="p-price"><b id="p-price">{p200}</b><span> ج.م</span></p>
 {options_block}
-      <a class="p-cta" id="p-cta" href="{cta}" target="_blank" rel="noopener">اطلب على واتساب</a>
+      <div class="p-actions">
+        <a class="p-cta" id="p-cta" href="{cta}" target="_blank" rel="noopener">اطلب</a>
+        <button type="button" class="p-add" id="p-add">أضف للسلة</button>
+      </div>
 
       <div class="trust">
         <div>&#10003; {trust1}</div>
@@ -769,7 +776,7 @@ def product_page(p, base):
     related = "\n".join(related[:4])
 
     main_html = PRODUCT_MAIN.format(
-        name=name, blurb=blurb, img=p["img"], p200=fmt_price(p200), p500=fmt_price(p500),
+        name=name, blurb=blurb, img=p["img"], slug=p["slug"], p200=fmt_price(p200), p500=fmt_price(p500),
         wa=WA, related=related, crumb_cat=crumb_cat, eyebrow=eyebrow,
         options_block=options_block, cta=cta, dims=img_dims(p), trust1=trust1,
     )
@@ -784,11 +791,38 @@ def product_page(p, base):
                         '<meta property="og:title" content="{0} | فريشلي">'.format(name))
     page = page.replace('<meta property="og:image" content="img/mango.jpg">',
                         '<meta property="og:image" content="../{0}">'.format(p["img"]))
-    for attr in ('href="styles.css', 'href="fonts/', 'src="app.js', 'href="index.html', 'src="img/', 'href="img/'):
+    for attr in ('href="styles.css', 'href="fonts/', 'src="app.js', 'href="index.html', 'href="cart.html', 'src="img/', 'href="img/'):
         page = page.replace(attr, attr.replace('"', '"../', 1))
     page = page.replace('href="#', 'href="../index.html#')
     mi = page.find('<div class="modal" id="modal"')
     si = page.find('<script src="../app.js')
+    if mi > -1 and si > mi:
+        page = page[:mi] + page[si:]
+    return page
+
+
+CART_MAIN = """<main class="cart-main">
+  <h1 class="cart-title">السلة</h1>
+  <p class="cart-sub" id="cart-empty">السلة فاضية لسه. اختار اللي يعجبك من الأصناف، وكل حاجة تختارها بتتحفظ هنا لوحدها.</p>
+  <ul class="cart-lines" id="cart-lines"></ul>
+  <div class="cart-foot" id="cart-foot" hidden>
+    <div class="cart-total-row"><span>الإجمالي</span><span><b id="cart-total">0</b> ج.م</span></div>
+    <a class="p-cta" id="cart-wa" href="https://wa.me/{WA}" target="_blank" rel="noopener">اطلب</a>
+  </div>
+  <p class="cart-note">الدفع كاش عند الاستلام &middot; التوصيل بيتأكد معاك في الشات.</p>
+  <a class="cart-back" id="cart-back" href="index.html#products">كمّل تسوق من الأصناف</a>
+</main>"""
+
+
+def cart_page(base):
+    """The cart page: same shell as the home page, with the cart as its main."""
+    page = re.sub(r"<main>.*?</main>", lambda m: CART_MAIN.format(WA=WA), base, flags=re.S)
+    page = page.replace("<title>فريشلي | فواكه مقطعة طازة وجاهزة للأكل</title>", "<title>السلة | فريشلي</title>")
+    page = page.replace('<meta name="description" content="فريشلي: فواكه طازة مقطعة وجاهزة للأكل. تختار الوزن، تطلب على واتساب، وتدفع كاش عند الاستلام.">',
+                        '<meta name="description" content="سلة فريشلي: راجع أصنافك والكميات، وابعت الطلب كله على واتساب مرة واحدة.">')
+    page = page.replace('href="#', 'href="index.html#')
+    mi = page.find('<div class="modal" id="modal"')
+    si = page.find('<script src="app.js')
     if mi > -1 and si > mi:
         page = page[:mi] + page[si:]
     return page
@@ -816,6 +850,8 @@ def main():
         page = bump_img(product_page(p, out))
         with open(os.path.join("p", p["slug"] + ".html"), "w", encoding="utf-8") as f:
             f.write(page)
+    with open("cart.html", "w", encoding="utf-8") as f:
+        f.write(cart_page(out))
     print("wrote index.html", len(out), "bytes;", len(PRODUCTS), "products +", len(PRODUCTS), "product pages")
 
 

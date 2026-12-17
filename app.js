@@ -156,14 +156,78 @@
     render();
   }
 
+  /* ---------- cart ---------- */
+
+  var CART_KEY = "freshly-cart-v1";
+
+  function money(n) {
+    var v = Math.round((parseFloat(n) || 0) * 100) / 100;
+    return v % 1 === 0 ? String(v) : v.toFixed(2);
+  }
+
+  function cartRead() {
+    try {
+      var raw = JSON.parse(localStorage.getItem(CART_KEY) || "[]");
+      return Object.prototype.toString.call(raw) === "[object Array]" ? raw : [];
+    } catch (e) {
+      return [];
+    }
+  }
+
+  function cartWrite(items) {
+    try {
+      localStorage.setItem(CART_KEY, JSON.stringify(items));
+    } catch (e) {}
+    cartBadge();
+  }
+
+  function cartCount(items) {
+    return items.reduce(function (n, it) {
+      return n + (parseFloat(it.qty) || 0);
+    }, 0);
+  }
+
+  function cartBadge() {
+    var el = document.getElementById("cart-count");
+    if (!el) return;
+    var n = cartCount(cartRead());
+    if (n > 0) {
+      el.textContent = n > 99 ? "99+" : String(n);
+      el.hidden = false;
+    } else {
+      el.hidden = true;
+    }
+  }
+
+  function cartAdd(item) {
+    var items = cartRead();
+    var found = null;
+    items.forEach(function (it) {
+      if (it.slug === item.slug && it.weight === item.weight) found = it;
+    });
+    if (found) {
+      found.qty = Math.min(99, (parseFloat(found.qty) || 0) + item.qty);
+      found.unit = item.unit;
+    } else {
+      items.push(item);
+    }
+    cartWrite(items);
+  }
+
+  cartBadge();
+
   /* ---------- product page: weight chips ---------- */
 
   var root = document.getElementById("product");
   if (root) {
     var pName = root.getAttribute("data-name");
+    var pSlug = root.getAttribute("data-slug") || "";
+    var pImg = root.getAttribute("data-img") || "";
     var pChips = Array.prototype.slice.call(root.querySelectorAll(".wchip"));
     var pPrice = document.getElementById("p-price");
     var pCta = document.getElementById("p-cta");
+    var pAdd = document.getElementById("p-add");
+    var pick = { weight: "", unit: parseFloat(pPrice ? pPrice.textContent : "0") || 0, qty: 1 };
 
     var selectChip = function (chip) {
       pChips.forEach(function (c) {
@@ -173,6 +237,9 @@
       });
       var price = chip.getAttribute("data-price");
       if (pPrice) pPrice.textContent = price;
+      pick.weight = chip.getAttribute("data-weight") || "";
+      pick.unit = parseFloat(price) || 0;
+      pick.qty = 1;
       if (pCta) pCta.href = orderLink(pName, chip.getAttribute("data-weight"), price);
     };
 
@@ -201,6 +268,9 @@
         if (count <= 1) qMinus.setAttribute("aria-disabled", "true");
         else qMinus.removeAttribute("aria-disabled");
         pCta.href = orderLink(pName, (count > 1 ? count + " " + qWord : qWord) + (qSize ? " " + qSize : ""), String(total));
+        pick.weight = qWord + (qSize ? " " + qSize : "");
+        pick.unit = unit;
+        pick.qty = count;
       };
 
       pQty.addEventListener("click", function (e) {
@@ -216,5 +286,162 @@
 
       paintQty();
     }
+
+    /* add the current pick (weight or size + count) to the cart */
+    if (pAdd) {
+      pAdd.addEventListener("click", function () {
+        if (!pSlug) return;
+        cartAdd({
+          slug: pSlug,
+          name: pName,
+          img: pImg,
+          weight: pick.weight,
+          unit: pick.unit,
+          qty: pick.qty
+        });
+        var was = pAdd.textContent;
+        pAdd.textContent = "اتضافت للسلة ✓";
+        pAdd.classList.add("is-added");
+        window.setTimeout(function () {
+          pAdd.textContent = was;
+          pAdd.classList.remove("is-added");
+        }, 1600);
+      });
+    }
+  }
+
+  /* ---------- cart page ---------- */
+
+  var cartLines = document.getElementById("cart-lines");
+  if (cartLines) {
+    var cartEmpty = document.getElementById("cart-empty");
+    var cartFoot = document.getElementById("cart-foot");
+    var cartTotalEl = document.getElementById("cart-total");
+    var cartWa = document.getElementById("cart-wa");
+    var cartBack = document.getElementById("cart-back");
+
+    var cartWaLink = function (items, total) {
+      var lines = items.map(function (it, i) {
+        var q = parseFloat(it.qty) || 0;
+        var lt = Math.round((parseFloat(it.unit) || 0) * q * 100) / 100;
+        var head = (i + 1) + ") " + it.name;
+        var mid = it.weight ? q + " × " + it.weight : String(q);
+        return head + " — " + mid + " — " + money(lt) + " ج.م";
+      });
+      var msg =
+        "أهلاً فريشلي 👋\n" +
+        "عايز أطلب:\n" + lines.join("\n") + "\n" +
+        "الإجمالي: " + money(total) + " ج.م\n" +
+        "الدفع كاش عند الاستلام.";
+      return "https://wa.me/" + WA_NUMBER + "?text=" + encodeURIComponent(msg);
+    };
+
+    var qtyBox = function (qty) {
+      var box = document.createElement("div");
+      box.className = "qty-box cl-qty";
+      box.setAttribute("role", "group");
+      box.setAttribute("aria-label", "الكمية");
+      var minus = document.createElement("button");
+      minus.type = "button";
+      minus.className = "qty-btn";
+      minus.setAttribute("data-act", "minus");
+      minus.setAttribute("aria-label", "قلّل الكمية");
+      minus.textContent = "−";
+      var num = document.createElement("span");
+      num.className = "qty-num";
+      num.textContent = String(qty);
+      var plus = document.createElement("button");
+      plus.type = "button";
+      plus.className = "qty-btn";
+      plus.setAttribute("data-act", "plus");
+      plus.setAttribute("aria-label", "زوّد الكمية");
+      plus.textContent = "+";
+      box.appendChild(minus);
+      box.appendChild(num);
+      box.appendChild(plus);
+      return box;
+    };
+
+    var renderCart = function () {
+      var items = cartRead();
+      cartLines.textContent = "";
+      var has = items.length > 0;
+      if (cartEmpty) cartEmpty.hidden = has;
+      if (cartFoot) cartFoot.hidden = !has;
+      if (cartBack) cartBack.hidden = has;
+      if (!has) return;
+
+      var total = 0;
+      items.forEach(function (it) {
+        var qty = parseFloat(it.qty) || 0;
+        var unit = parseFloat(it.unit) || 0;
+        var lineTotal = Math.round(unit * qty * 100) / 100;
+        total += lineTotal;
+
+        var li = document.createElement("li");
+        li.className = "cart-line";
+
+        var media = document.createElement("a");
+        media.className = "cl-media";
+        media.href = "p/" + it.slug + ".html";
+        var img = document.createElement("img");
+        img.src = it.img || "";
+        img.alt = it.name || "";
+        img.loading = "lazy";
+        media.appendChild(img);
+
+        var body = document.createElement("div");
+        body.className = "cl-body";
+        var nameEl = document.createElement("a");
+        nameEl.className = "cl-name";
+        nameEl.href = "p/" + it.slug + ".html";
+        nameEl.textContent = it.name || "";
+        var meta = document.createElement("p");
+        meta.className = "cl-meta";
+        meta.textContent = (it.weight ? it.weight + " · " : "") + money(unit) + " ج.م للواحد";
+        body.appendChild(nameEl);
+        body.appendChild(meta);
+        body.appendChild(qtyBox(qty));
+
+        var end = document.createElement("div");
+        end.className = "cl-end";
+        var lineEl = document.createElement("b");
+        lineEl.className = "cl-total";
+        lineEl.textContent = money(lineTotal) + " ج.م";
+        var rm = document.createElement("button");
+        rm.type = "button";
+        rm.className = "cl-remove";
+        rm.setAttribute("data-act", "remove");
+        rm.textContent = "امسح";
+        end.appendChild(lineEl);
+        end.appendChild(rm);
+
+        li.appendChild(media);
+        li.appendChild(body);
+        li.appendChild(end);
+        cartLines.appendChild(li);
+      });
+
+      if (cartTotalEl) cartTotalEl.textContent = money(total);
+      if (cartWa) cartWa.href = cartWaLink(items, total);
+    };
+
+    cartLines.addEventListener("click", function (e) {
+      var btn = e.target.closest("[data-act]");
+      if (!btn) return;
+      var li = btn.closest(".cart-line");
+      var idx = Array.prototype.indexOf.call(cartLines.children, li);
+      var items = cartRead();
+      if (idx < 0 || !items[idx]) return;
+      var act = btn.getAttribute("data-act");
+      var q = parseFloat(items[idx].qty) || 0;
+      if (act === "plus") items[idx].qty = Math.min(99, q + 1);
+      else if (act === "minus") items[idx].qty = Math.max(1, q - 1);
+      else if (act === "remove") items.splice(idx, 1);
+      cartWrite(items);
+      renderCart();
+    });
+
+    renderCart();
   }
 })();

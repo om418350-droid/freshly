@@ -12,7 +12,7 @@
 <meta property="og:image" content="img/mango.jpg?v=12">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%2322361b'/%3E%3Ctext x='32' y='45' font-family='Georgia,serif' font-size='38' font-weight='bold' fill='%23c9a24a' text-anchor='middle'%3EF%3C/text%3E%3C/svg%3E">
 <link rel="stylesheet" href="../fonts/fonts.css">
-<link rel="stylesheet" href="../styles.css?v=19">
+<link rel="stylesheet" href="../styles.css?v=20">
 </head>
 <body>
 
@@ -41,6 +41,10 @@
       <button type="button" class="icon-btn" id="search-jump" aria-label="ابحث عن فاكهة">
         <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.6-3.6"/></svg>
       </button>
+      <a class="icon-btn cart-btn" href="../cart.html" aria-label="السلة">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 7h12l-1.2 12.1a2 2 0 0 1-2 1.9H9.2a2 2 0 0 1-2-1.9L6 7Z"/><path d="M9 7V5.6a3 3 0 0 1 6 0V7"/></svg>
+        <span class="cart-count" id="cart-count" hidden>0</span>
+      </a>
     </div>
   </div>
 </header>
@@ -74,7 +78,7 @@
     <a href="../index.html">الرئيسية</a><span class="sep2" aria-hidden="true">/</span><a href="../index.html#products">فواكه متنوعة</a><span class="sep2" aria-hidden="true">/</span><span aria-current="page">بوكس الياقوت الذهبي (فراوله+ رمان - 800 جرام)</span>
   </nav>
 
-  <section class="product" id="product" data-name="بوكس الياقوت الذهبي (فراوله+ رمان - 800 جرام)">
+  <section class="product" id="product" data-name="بوكس الياقوت الذهبي (فراوله+ رمان - 800 جرام)" data-slug="ruby-gold-box" data-img="img/ruby-gold-box.jpg?v=12">
     <div class="p-media">
       <img src="../img/ruby-gold-box.jpg?v=12" alt="بوكس الياقوت الذهبي (فراوله+ رمان - 800 جرام)" width="1100" height="1100">
     </div>
@@ -90,7 +94,10 @@
             <span class="qty-num" aria-live="polite">1</span>
             <button type="button" class="qty-btn" data-step="1" aria-label="زوّد الكمية">+</button>
           </div>
-      <a class="p-cta" id="p-cta" href="https://wa.me/201145252692?text=%D8%A3%D9%87%D9%84%D8%A7%D9%8B%20%D9%81%D8%B1%D9%8A%D8%B4%D9%84%D9%8A%20%F0%9F%91%8B%0A%D8%B9%D8%A7%D9%8A%D8%B2%20%D8%A3%D8%B7%D9%84%D8%A8%3A%20%D8%A8%D9%88%D9%83%D8%B3%20%D8%A7%D9%84%D9%8A%D8%A7%D9%82%D9%88%D8%AA%20%D8%A7%D9%84%D8%B0%D9%87%D8%A8%D9%8A%20%28%D9%81%D8%B1%D8%A7%D9%88%D9%84%D9%87%2B%20%D8%B1%D9%85%D8%A7%D9%86%20-%20800%20%D8%AC%D8%B1%D8%A7%D9%85%29%20%E2%80%94%20800%20%D8%AC%D8%B1%D8%A7%D9%85%20%E2%80%94%20219%20%D8%AC.%D9%85%0A%D8%A7%D9%84%D8%AF%D9%81%D8%B9%20%D9%83%D8%A7%D8%B4%20%D8%B9%D9%86%D8%AF%20%D8%A7%D9%84%D8%A7%D8%B3%D8%AA%D9%84%D8%A7%D9%85." target="_blank" rel="noopener">اطلب على واتساب</a>
+      <div class="p-actions">
+        <a class="p-cta" id="p-cta" href="https://wa.me/201145252692?text=%D8%A3%D9%87%D9%84%D8%A7%D9%8B%20%D9%81%D8%B1%D9%8A%D8%B4%D9%84%D9%8A%20%F0%9F%91%8B%0A%D8%B9%D8%A7%D9%8A%D8%B2%20%D8%A3%D8%B7%D9%84%D8%A8%3A%20%D8%A8%D9%88%D9%83%D8%B3%20%D8%A7%D9%84%D9%8A%D8%A7%D9%82%D9%88%D8%AA%20%D8%A7%D9%84%D8%B0%D9%87%D8%A8%D9%8A%20%28%D9%81%D8%B1%D8%A7%D9%88%D9%84%D9%87%2B%20%D8%B1%D9%85%D8%A7%D9%86%20-%20800%20%D8%AC%D8%B1%D8%A7%D9%85%29%20%E2%80%94%20800%20%D8%AC%D8%B1%D8%A7%D9%85%20%E2%80%94%20219%20%D8%AC.%D9%85%0A%D8%A7%D9%84%D8%AF%D9%81%D8%B9%20%D9%83%D8%A7%D8%B4%20%D8%B9%D9%86%D8%AF%20%D8%A7%D9%84%D8%A7%D8%B3%D8%AA%D9%84%D8%A7%D9%85." target="_blank" rel="noopener">اطلب</a>
+        <button type="button" class="p-add" id="p-add">أضف للسلة</button>
+      </div>
 
       <div class="trust">
         <div>&#10003; بوكس 800 جرام</div>
@@ -151,11 +158,11 @@
   <p class="foot-line foot-small">&copy; 2026 فريشلي</p>
 </footer>
 
-<a class="wa-float" href="https://wa.me/201145252692" target="_blank" rel="noopener" aria-label="اطلب على واتساب">
+<a class="wa-float" href="https://wa.me/201145252692" target="_blank" rel="noopener" aria-label="اطلب">
   <svg viewBox="0 0 32 32" aria-hidden="true"><path d="M16.04 4C9.9 4 4.92 8.98 4.92 15.12c0 1.96.51 3.87 1.49 5.56L4.8 28l7.49-1.97a11.1 11.1 0 0 0 3.75.65h.01c6.14 0 11.12-4.98 11.12-11.12C27.17 8.98 22.18 4 16.04 4Zm0 20.3h-.01a9.2 9.2 0 0 1-3.36-.63l-.24-.09-3.99 1.05 1.07-3.89-.16-.25a9.17 9.17 0 0 1-1.4-4.87c0-5.07 4.12-9.19 9.2-9.19a9.19 9.19 0 0 1 0 18.38Zm5.05-6.88c-.28-.14-1.64-.81-1.9-.9-.25-.09-.44-.14-.62.14-.18.28-.71.9-.87 1.08-.16.18-.32.2-.6.07-.28-.14-1.17-.43-2.23-1.38-.82-.73-1.38-1.64-1.54-1.92-.16-.28-.02-.43.12-.57.13-.13.28-.32.42-.49.14-.16.18-.28.28-.46.09-.18.05-.35-.02-.49-.07-.14-.62-1.5-.85-2.05-.22-.54-.45-.47-.62-.47h-.53c-.18 0-.48.07-.73.35-.25.28-.96.94-.96 2.29 0 1.35.98 2.65 1.12 2.83.14.18 1.93 2.95 4.68 4.13.65.28 1.16.45 1.56.58.66.21 1.25.18 1.72.11.53-.08 1.64-.67 1.87-1.32.23-.65.23-1.2.16-1.32-.07-.11-.25-.18-.53-.32Z"/></svg>
 </a>
 
 
-<script src="../app.js?v=10"></script>
+<script src="../app.js?v=11"></script>
 </body>
 </html>
