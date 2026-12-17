@@ -4,6 +4,61 @@
 
   var WA_NUMBER = "201145252692";
 
+  /* ---------- opening screen: first load in the session only ---------- */
+
+  (function opening() {
+    var el = document.getElementById("splash");
+    if (!el) return;
+    var KEY = "freshly-splash-v1";
+    try {
+      if (sessionStorage.getItem(KEY) === "1") return;
+      sessionStorage.setItem(KEY, "1");
+    } catch (e) {
+      /* storage blocked: still show once for this page view */
+    }
+
+    var mark = document.getElementById("splash-mark");
+    var word = el.querySelector(".splash-word");
+    var tag = el.querySelector(".splash-tag");
+    var brand = document.querySelector(".brand-script");
+    var reduce = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+    el.hidden = false;
+
+    var drop = function () {
+      if (el.parentNode) el.parentNode.removeChild(el);
+    };
+
+    if (reduce || !mark || !word || !brand) {
+      setTimeout(function () {
+        el.classList.add("is-out");
+        setTimeout(drop, 260);
+      }, 900);
+      return;
+    }
+
+    setTimeout(function () {
+      var w = word.getBoundingClientRect();
+      var m = mark.getBoundingClientRect();
+      var b = brand.getBoundingClientRect();
+      if (w.width && b.width && b.top > -60) {
+        var s = b.width / w.width;
+        var dx = b.left + b.width / 2 - (w.left + w.width / 2);
+        var dy = b.top + b.height / 2 - (w.top + w.height / 2);
+        mark.style.transformOrigin =
+          (w.left + w.width / 2 - m.left) + "px " + (w.top + w.height / 2 - m.top) + "px";
+        if (tag) {
+          tag.style.transition = "opacity .18s ease";
+          tag.style.opacity = "0";
+        }
+        mark.style.transition = "transform .62s cubic-bezier(.42,0,.24,1)";
+        mark.style.transform = "translate(" + dx + "px," + dy + "px) scale(" + s + ")";
+      }
+      el.classList.add("is-out");
+      setTimeout(drop, 950);
+    }, 1500);
+  })();
+
   function normalize(text) {
     return (text || "")
       .toLowerCase()
