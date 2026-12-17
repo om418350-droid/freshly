@@ -1512,3 +1512,8 @@ a.icon-btn { text-decoration: none; }
 @media (prefers-reduced-motion: reduce) {
   .splash, .splash-mark, .splash-tag { transition: none !important; }
 }
+
+/* splash: reveal the mark only once the wordmark font is ready */
+.splash-mark{opacity:0;transition:opacity .22s ease}
+.splash.is-ready .splash-mark{opacity:1}
+@media (prefers-reduced-motion: reduce){.splash-mark{transition:none}}

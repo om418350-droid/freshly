@@ -28,7 +28,12 @@
       if (el.parentNode) el.parentNode.removeChild(el);
     };
 
+    var reveal = function () {
+      el.classList.add("is-ready");
+    };
+
     if (reduce || !mark || !word || !brand) {
+      reveal();
       setTimeout(function () {
         el.classList.add("is-out");
         setTimeout(drop, 260);
@@ -36,7 +41,7 @@
       return;
     }
 
-    setTimeout(function () {
+    var start = function () {
       var w = word.getBoundingClientRect();
       var m = mark.getBoundingClientRect();
       var b = brand.getBoundingClientRect();
@@ -55,7 +60,24 @@
       }
       el.classList.add("is-out");
       setTimeout(drop, 950);
-    }, 1500);
+    };
+
+    /* hold the splash from the moment the wordmark is actually drawn */
+    var begun = false;
+    var begin = function () {
+      if (begun) return;
+      begun = true;
+      reveal();
+      setTimeout(start, 1500);
+    };
+    var fontsIn = (document.fonts && document.fonts.load)
+      ? Promise.all([
+          document.fonts.load('400 4rem Lobster'),
+          document.fonts.load('700 1rem "El Messiri"')
+        ]).then(function () { return document.fonts.ready; })
+      : Promise.resolve();
+    fontsIn.then(begin).catch(begin);
+    setTimeout(begin, 400);
   })();
 
   function normalize(text) {
