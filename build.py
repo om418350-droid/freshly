@@ -480,11 +480,14 @@ TEMPLATE = """<!doctype html>
 <meta property="og:image" content="img/mango.jpg">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%2322361b'/%3E%3Ctext x='32' y='45' font-family='Georgia,serif' font-size='38' font-weight='bold' fill='%23c9a24a' text-anchor='middle'%3EF%3C/text%3E%3C/svg%3E">
 <link rel="stylesheet" href="fonts/fonts.css">
-<link rel="stylesheet" href="styles.css?v=22">
+<link rel="stylesheet" href="styles.css?v=23">
+<script>try{if(sessionStorage.getItem("freshly-splash-v1")==="1"){document.documentElement.className+=" no-splash";}}catch(e){}setTimeout(function(){if(!window.__freshlySplash){var s=document.getElementById("splash");if(s){s.style.display="none";}}},5000);</script>
+<style>html:not(.no-splash){background:#22361b}.no-splash .splash{display:none}</style>
+<noscript><style>.splash{display:none}</style></noscript>
 </head>
 <body>
 
-<div class="splash" id="splash" hidden aria-hidden="true">
+<div class="splash" id="splash" aria-hidden="true">
   <div class="splash-mark" id="splash-mark">
     <span class="splash-word">Freshly</span>
     <span class="splash-tag">بساطة طبيعي !!</span>
@@ -644,7 +647,7 @@ TEMPLATE = """<!doctype html>
 </a>
 
 
-<script src="app.js?v=13"></script>
+<script src="app.js?v=14"></script>
 </body>
 </html>
 """

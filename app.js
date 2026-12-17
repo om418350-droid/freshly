@@ -7,6 +7,7 @@
   /* ---------- opening screen: first load in the session only ---------- */
 
   (function opening() {
+    window.__freshlySplash = 1;
     var el = document.getElementById("splash");
     if (!el) return;
     var KEY = "freshly-splash-v1";
@@ -22,8 +23,6 @@
     var tag = el.querySelector(".splash-tag");
     var brand = document.querySelector(".brand-script");
     var reduce = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-
-    el.hidden = false;
 
     var drop = function () {
       if (el.parentNode) el.parentNode.removeChild(el);
